@@ -1,0 +1,14 @@
+{
+  "sample_interval_s": 0.002,
+  "window_length": 256,
+  "snr_db": 25.0,
+  "stationary_true_peak_frequency_hz": 35.0,
+  "time_varying_path": "50 - 30x + 5 sin(2 pi x)",
+  "n_blocks": 9,
+  "proximal_steps_per_block": 1,
+  "seeds": [
+    1701,
+    1702,
+    1703
+  ]
+}

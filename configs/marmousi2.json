@@ -1,0 +1,19 @@
+{
+  "sample_interval_s": 0.002,
+  "window_length": 256,
+  "true_peak_frequency_hz": 35.0,
+  "initial_peak_frequency_hz": 40.0,
+  "snr_db": 25.0,
+  "n_blocks": 9,
+  "proximal_steps_per_block": 1,
+  "training_windows": 384,
+  "validation_windows": 96,
+  "learning_rate": 0.001,
+  "max_epochs": 50,
+  "early_stopping_patience": 10,
+  "seeds": [
+    20260731,
+    20260732,
+    20260733
+  ]
+}

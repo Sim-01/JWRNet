@@ -1,0 +1,483 @@
+\RequirePackage{expl3}
+\ExplSyntaxOn
+\cs_if_exist:NF \msg_term:n { \cs_new_protected:Npn \msg_term:n #1 { \iow_term:n {#1} } }
+\ExplSyntaxOff
+
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\hypersetup{
+  pdftitle={Physics-Informed Self-Supervised Joint Wavelet--Reflectivity Learning for Sparse Spike Deconvolution},
+  pdfauthor={Yun-Peng Shi, Fan Min, Chang-Zhong Wang, Yang Huang}
+}
+\ExplSyntaxOn
+\cs_set:Npn \__first_footerline:
+  { \group_begin: \small \normalfont \__short_authors: \group_end: }
+\ExplSyntaxOff
+
+\usepackage[authoryear]{natbib}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{color}
+\usepackage{setspace}
+\usepackage{lastpage}
+\usepackage{lineno}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{latexsym}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{bm}
+\UseRawInputEncoding
+
+\ExplSyntaxOn
+\cs_set:Npn \__cas_head:
+  {
+    \parbox{\textwidth}
+      { \normalfont\small\centering \__short_title: }
+  }
+
+\cs_set:Npn \__cas_foot:
+  {
+    \parbox[t]{\textwidth}
+      {
+        \rule{\textwidth}{.2pt}\\
+        \normalfont\small
+        \__first_footerline:
+        \hfill Page~\thepage{}~of~\lastpage
+      }
+  }
+
+\cs_set:Npn \__make_tbl_caption:nn #1#2
+  {
+    \l_tbl_align_tl
+    \skip_vertical:N \l_tbl_abovecap_skip
+    {\parbox{\dimexpr(\l_tbl_width_dim)}
+      {\rightskip=0pt\normalfont\small
+       \textbf{\color{scolor}#1}\par#2\par\vskip4pt}}
+    \skip_vertical:N \l_tbl_belowcap_skip
+  }
+
+\cs_set:Npn \__make_fig_caption:nn #1#2
+  {
+    \l_fig_align_tl
+    \skip_vertical:N \l_fig_abovecap_skip
+    \parbox{\l_fig_width_dim}
+      {\rightskip=0pt\normalfont\small
+       \textbf{\color{scolor}#1:}~#2\par}
+    \skip_vertical:N \l_fig_belowcap_skip
+  }
+\ExplSyntaxOff
+
+\AtBeginDocument{\pagestyle{cas}}
+
+\AtBeginEnvironment{table}{\normalfont}
+\AtBeginEnvironment{table*}{\normalfont}
+\AtBeginEnvironment{tabular}{\normalfont}
+\AtBeginEnvironment{tabular*}{\normalfont}
+
+\makeatletter
+\ExplSyntaxOn
+\RenewDocumentEnvironment { figure } { O{} }
+  {
+    \par\smallskip\noindent
+    \begin{minipage}{\linewidth}
+    \__reset_fig:
+    \bool_gset_false:N \g_fig_full_bool
+    \dim_set:Nn \l_fig_width_dim { \linewidth }
+    \keys_set:nn { cas / fig } { #1 }
+    \csgdef{figwidth}{\dim_use:N \l_fig_width_dim}
+    \cs_set_eq:NN \@makecaption \__make_fig_caption:nn
+    \def\@captype{figure}
+    \begin{center}
+    \normalfont\small
+  }
+  {
+    \end{center}
+    \end{minipage}
+    \par\smallskip
+  }
+\ExplSyntaxOff
+\makeatother
+
+\graphicspath{{img/}}
+\linenumbers
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+\renewcommand{\lastpage}{\pageref{LastPage}}
+
+\shorttitle{Joint Wavelet--Reflectivity Learning}
+\shortauthors{Shi et al.}
+
+\title[mode=title]{Physics-Informed Self-Supervised Joint Wavelet--Reflectivity Learning for Sparse Spike Deconvolution}
+
+\author[1,2]{Yun-Peng Shi}
+\cormark[1]
+\ead{shiyunpeng\_edu@163.com}
+
+\author[1,2]{Fan Min}
+\ead{minfan@swpu.edu.cn}
+
+\author[3]{Chang-Zhong Wang}
+\ead{changzhongwang@126.com}
+
+\author[3]{Yang Huang}
+\ead{yanghuang_heu@163.com}
+
+\address[1]{School of Sciences, Southwest Petroleum University, Chengdu 610500, China}
+\address[2]{School of Computer Science and Software Engineering, Southwest Petroleum University, Chengdu 610500, China}
+\address[3]{School of Mathematical Sciences, Bohai University, Jinzhou 121000, Liaoning, China}
+
+\cortext[cor1]{Corresponding author}
+
+\begin{abstract}
+Sparse spike deconvolution is sensitive to uncertainty in the effective seismic wavelet, while supervised methods rely on reflectivity labels that are rarely available for field data. We present JWRNet, a physics-informed self-supervised method for joint wavelet--reflectivity estimation. The convolution operator is generated from a peak-normalized, zero-phase parametric Ricker family. Each of nine reconstruction blocks applies one proximal reflectivity update followed by a damped Gauss--Newton update of the wavelet peak frequency, and reconvolution defines the self-supervised objective. Controlled experiments recover the stationary peak frequency and the main trend of a smoothly varying peak-frequency trajectory. On Marmousi2, JWRNet improves reflectivity NRMSE from 0.8651 to 0.8552, the Pearson correlation coefficient from 0.5019 to 0.5185, SSIM from 0.7431 to 0.8148, and noise-free seismic reconstruction NRMSE from 0.1157 to 0.0934 relative to validation-tuned LISTA. It also gives modest improvements over ISTA with the same nine reflectivity updates. For the four field datasets, forward-modeled reconstructions from JWRNet have lower NRMSE than ISTA in all cases and lower NRMSE than LISTA for Kumano and TP; LISTA remains closer to the observations for Lu203 and Lulia. These results show the benefits and limitations of adapting a constrained seismic wavelet without reflectivity labels.
+\end{abstract}
+
+\begin{keywords}
+Sparse spike deconvolution \sep Joint wavelet--reflectivity estimation \sep Adaptive wavelet estimation \sep Self-supervised learning \sep Physics-informed inversion
+\end{keywords}
+
+\maketitle
+\makeatletter
+\gdef\@pdfauthor{Yun-Peng Shi, Fan Min, Chang-Zhong Wang, Yang Huang}
+\makeatother
+\printcredits
+\doublespacing
+
+\section{Introduction}\label{section:introduction}
+
+Seismic records are band-limited by the effective seismic wavelet, attenuation, acquisition, and noise, which reduces vertical resolution and obscures thin beds and weak reflectors \citep{Yilmaz2001Seismic,Brown2011Interpretation}. Sparse spike deconvolution seeks a sparse reflectivity sequence whose convolutional response explains the observations, and has been studied through stochastic, basis-pursuit, Bayesian, proximal, and structured formulations \citep{Velis2008Stochastic,Zhang2011Seismic,Chai2014Sparse,Yuan2013Spectral,Wang2016ToeplitzSSD}. Its reliability, however, depends strongly on the assumed wavelet. A mismatched wavelet can shift events, distort amplitudes, and merge nearby interfaces; most classical methods either prescribe the operator or estimate the wavelet before reflectivity inversion, thereby weakening the coupling between the two unknowns.
+
+Deep networks have been applied to seismic deconvolution, inversion, super-resolution, and denoising \citep{Adler2021DeepSeismicInverse,Yu2021DeepLearningGeophysics,Pereg2020Sparse,Chai2021Deep,Chen2021Optimization,Gao2022A,Lin2024SeisGAN,Zhang2024SeisResoDiff}. Many require paired reflectivity, high-resolution seismic, or well-log targets \citep{Alfarraj2019Semi,Wang2021Seismic,Li2022SeismicSRDenoising,Chen2023Nonstationary}; such labels are expensive and uncertain for field surveys. Purely end-to-end mappings may also obscure the roles of wavelet convolution, sparsity, and data consistency. Algorithm unrolling offers greater interpretability by embedding iterative optimization in compact trainable architectures \citep{Gregor2010LISTA,Monga2021Unrolling}, but most learned sparse-coding methods retain a fixed dictionary or replace the physical operator with an unrestricted transform. The former remains sensitive to wavelet mismatch, whereas the latter can absorb waveform and reflectivity characteristics into a poorly interpretable operator.
+
+Wavelet uncertainty has been addressed through statistical estimation, multichannel priors, alternating inversion, and learned iterative procedures. Multichannel and Bayesian formulations exploit spatially correlated reflectivity but still require an explicit wavelet model or a separate estimation stage \citep{Ma2017Multichannel}. Learned recurrent or iterative networks improve sparse reconstruction efficiency, yet their forward operators are commonly fixed during inference \citep{Chen2019High,Pan2020Sparse}. Recent self-supervised blind-deconvolution studies reduce dependence on reflectivity labels by enforcing seismic reconstruction consistency \citep{Yin2024SelfSupervisedDeconv}. An open problem is to adapt the seismic wavelet without labels while restricting the operator to a physically interpretable form and coupling its estimation to sparse reflectivity recovery.
+
+This paper develops JWRNet, a physics-informed self-supervised framework for joint wavelet--reflectivity estimation. The convolution operator is generated from a peak-normalized, zero-phase Ricker family with one peak-frequency parameter for stationary data or two endpoint peak frequencies for a smoothly varying model. Within each reconstruction block, the current operator is used for a proximal sparse-reflectivity update, followed by a damped Gauss--Newton update of the wavelet parameters from the seismic residual. Reconvolution supplies the self-supervised objective, so neither reflectivity labels nor a known seismic wavelet are required during inversion.
+
+JWRNet has three main components. First, it alternates reflectivity and wavelet updates while using the same physical operator for forward and adjoint calculations. Second, it restricts wavelet adaptation to a low-dimensional parametric Ricker family, which controls scale, phase, and operator flexibility. Third, the experiments evaluate reflectivity recovery, wavelet-parameter recovery, ablations, and field-data forward modeling. The remainder of the paper presents the formulation, reconstruction blocks, stability analysis, and experiments.
+
+\section{Preliminaries and problem formulation}\label{section:preliminaries}
+
+For a seismic trace, the post-stack convolutional model is
+\begin{equation}\label{eq:conv_scalar}
+\mathbf{s}=\mathbf{w}\ast\mathbf{x}+\mathbf{n}
+=\mathbf{W}(\boldsymbol{\theta})\mathbf{x}+\mathbf{n},
+\end{equation}
+where $\mathbf{s},\mathbf{x}\in\mathbb{R}^{n}$ are the observed trace and reflectivity, $\mathbf{n}$ is noise, and $\mathbf{W}$ is the wavelet-induced convolution operator \citep{Taylor1979deconverlotion,Velis2008Stochastic}. We use a sampled zero-phase Ricker family
+\begin{equation}\label{eq:ricker_normalized}
+\widetilde{w}_m(f)=\left(1-2\pi^2f^2t_m^2\right)e^{-\pi^2f^2t_m^2},
+\qquad
+w_m(f)=\frac{\widetilde{w}_m(f)}{\max_q|\widetilde{w}_q(f)|+\varepsilon},
+\end{equation}
+where $f$ is the peak frequency and $t_m=(m-(\ell-1)/2)\Delta t$ \citep{Ricker1953Wavelets}. Centered sampling fixes the zero-phase convention and peak normalization removes the dominant scale ambiguity between wavelet and reflectivity.
+
+For a stationary wavelet, $\mathbf{W}(f)$ is the Toeplitz convolution matrix generated by $\mathbf{w}(f)$. Smooth nonstationarity is represented without learning an unrestricted $n\times n$ matrix by
+\begin{equation}\label{eq:low_dim_operator}
+\mathbf{W}(\boldsymbol{\theta})=
+\bigl[\mathbf{P}_1\mathbf{w}(f_1(\boldsymbol{\theta})),\ldots,
+\mathbf{P}_n\mathbf{w}(f_n(\boldsymbol{\theta}))\bigr],
+\end{equation}
+where $\mathbf{P}_j$ shifts and crops a centered wavelet to location $j$. One shared frequency yields the stationary operator; two endpoint frequencies define the smoothly varying configuration. Thus zero phase, finite support, and peak normalization hold throughout adaptation.
+
+The parameterization limits common ambiguities in joint factorization. Peak normalization fixes the relative scale of wavelet and reflectivity, centered sampling fixes the zero-phase convention, and finite support prevents the operator from representing long-range seismic structure. The one- or two-frequency model further restricts adaptation to a low-dimensional parametric Ricker family. These constraints do not make blind deconvolution unique, but they reduce the range of operators that can fit the residual without representing a plausible seismic wavelet.
+
+With a fixed operator, sparse reflectivity recovery solves
+\begin{equation}\label{eq:sparse_objective}
+\min_{\mathbf{x}}\ \frac12\|\mathbf{W}\mathbf{x}-\mathbf{s}\|_2^2+\lambda\|\mathbf{x}\|_1.
+\end{equation}
+ISTA applies the proximal step \citep{Daubechies2004IterativeThresholding,Beck2009FISTA}
+\begin{equation}\label{eq:ista_prelim}
+\mathbf{x}^{(k+1)}=\mathcal{S}_{\lambda\eta}\!\left[\mathbf{x}^{(k)}+
+\eta\mathbf{W}^{\top}(\mathbf{s}-\mathbf{W}\mathbf{x}^{(k)})\right],
+\quad
+\mathcal{S}_{\tau}(z)=\operatorname{sign}(z)\max(|z|-\tau,0).
+\end{equation}
+Joint recovery replaces the prescribed operator by the physical model in \eqref{eq:low_dim_operator}:
+\begin{equation}\label{eq:joint_wavelet_reflectivity_objective}
+\min_{\mathbf{x},\,\boldsymbol{\theta}\in\Theta}
+\frac12\|\mathbf{W}(\boldsymbol{\theta})\mathbf{x}-\mathbf{s}\|_2^2+
+\lambda\|\mathbf{x}\|_1,
+\end{equation}
+where $\Theta$ is the admissible frequency range. The resulting problem is nonconvex, but its operator variable lies on a bounded parametric Ricker family rather than in the space of arbitrary matrices.
+
+\section{JWRNet: physics-informed joint wavelet--reflectivity estimation}\label{section:jwrnet_method}
+
+\subsection{Coupled reconstruction blocks}
+
+JWRNet processes an observed section $\mathbf{X}\in\mathbb{R}^{n\times m}$ and initial wavelet parameters $\boldsymbol{\theta}^{(0)}$ through $Q$ coupled reconstruction blocks. In block $q$, $\boldsymbol{\theta}^{(q)}$ generates the seismic wavelet and convolution operator $\mathbf{W}_q=\mathbf{W}(\boldsymbol{\theta}^{(q)})$. One proximal step updates the reflectivity, and waveform mismatch is evaluated from the residual computed with the updated reflectivity estimate. A damped Gauss--Newton step then updates the wavelet parameters. The regenerated operator is used in the next block for forward modeling, adjoint back-projection, and the self-supervised objective. This alternating sequence couples wavelet estimation to reflectivity recovery instead of estimating the two quantities in separate stages.
+
+
+Figure~\ref{fig:joint_framework} summarizes this sequence.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.98\textwidth]{Fig_1.pdf}
+    \caption{Architecture of JWRNet. Each reconstruction block regenerates the constrained seismic wavelet, applies one sparse-reflectivity update with the corresponding forward and adjoint operators, and updates the wavelet parameters from the residual.}
+    \label{fig:joint_framework}
+\end{figure}
+
+
+The initial reflectivity is zero. A small admissible frequency bank selects $\boldsymbol{\theta}^{(0)}$ by a reduced reconstruction-plus-sparsity objective on a subset of traces; subsequent updates remain data driven. The block sequence and final outputs are
+\begin{equation}\label{eq:joint_block_sequence}
+(\mathbf{R}^{(q)},\boldsymbol{\theta}^{(q)})
+\rightarrow \mathbf{R}^{(q+1)}
+\rightarrow \boldsymbol{\theta}^{(q+1)},
+\qquad
+\widehat{\mathbf{R}}=\mathbf{R}^{(Q)},\quad
+\widehat{\mathbf{W}}=\mathbf{W}(\boldsymbol{\theta}^{(Q)}),\quad
+\widehat{\mathbf{X}}=\widehat{\mathbf{W}}\widehat{\mathbf{R}}.
+\end{equation}
+
+\subsection{Reflectivity update}
+
+For block $q$, define the spectral-norm scaling and operator terms
+\begin{equation}\label{eq:normalized_operator_terms}
+L_q=\|\mathbf{W}_q^{\top}\mathbf{W}_q\|_2,\qquad
+\mathbf{B}_q=\mathbf{W}_q^{\top}\mathbf{X}/L_q,\qquad
+\mathbf{G}_q=\mathbf{W}_q^{\top}\mathbf{W}_q/L_q.
+\end{equation}
+Starting from $\mathbf{R}^{(q,0)}=\mathbf{R}^{(q)}$, the $j$th proximal update is
+\begin{align}
+\mathbf{Z}^{(q,j+1)}&=\mathbf{R}^{(q,j)}+
+\alpha_{qj}\mathbf{B}_q-\delta_{qj}\mathbf{G}_q\mathbf{R}^{(q,j)},\label{eq:reflectivity_prethreshold}\\
+\mathbf{R}^{(q,j+1)}&=\mathcal{S}_{\lambda_{qj}/L_q}
+\left(\mathbf{Z}^{(q,j+1)}\right).\label{eq:reflectivity_update}
+\end{align}
+The main configuration couples $\alpha_{qj}=\delta_{qj}=a_{qj}$ to retain the physical gradient form and reduce the parameter count. A sigmoid bounds $a_{qj}$ and a softplus keeps $\lambda_{qj}$ positive. We use one proximal step per block, $\mathbf{R}^{(q+1)}=\mathbf{R}^{(q,1)}$, so wavelet and reflectivity corrections remain tightly interleaved. The thresholds are initialized geometrically from $0.01$ to $0.001$ and are not constrained to remain monotone after training.
+
+\subsection{Residual-driven wavelet update}
+
+After the reflectivity step, let
+\begin{equation}\label{eq:wavelet_residual_jacobian}
+\mathbf{E}_q=\mathbf{X}-\mathbf{W}(\boldsymbol{\theta}^{(q)})\mathbf{R}^{(q+1)},
+\qquad
+\mathbf{J}_q=\left.\frac{\partial\operatorname{vec}[\mathbf{W}(\boldsymbol{\theta})\mathbf{R}^{(q+1)}]}
+{\partial\boldsymbol{\theta}^{\top}}\right|_{\boldsymbol{\theta}^{(q)}}.
+\end{equation}
+The low-dimensional Jacobian is evaluated by centered finite differences. With $p=\dim(\boldsymbol{\theta})$,
+\begin{equation}\label{eq:wavelet_gn_direction}
+\Delta\boldsymbol{\theta}_q=
+\left(\frac{\mathbf{J}_q^{\top}\mathbf{J}_q}{nm}+\mu_q\mathbf{I}\right)^{-1}
+\frac{\mathbf{J}_q^{\top}\operatorname{vec}(\mathbf{E}_q)}{nm},
+\quad
+\mu_q=\kappa\left(\frac{\operatorname{tr}(\mathbf{J}_q^{\top}\mathbf{J}_q)}{nmp}+\varepsilon\right).
+\end{equation}
+Because $p$ is only one for the stationary model and two for the smoothly varying model, the Gauss--Newton system is inexpensive and directly describes sensitivity to physically meaningful frequency parameters. Each column of $\mathbf{J}_q$ measures how the reconstructed seismic section changes when one wavelet parameter is perturbed while the newly updated reflectivity is held fixed. Curvature-scaled damping stabilizes nearly collinear or weak-sensitivity cases, whereas finite-difference evaluation avoids requiring a closed-form derivative of the interpolated wavelet generator. This low-dimensional update is therefore more controlled than treating every wavelet sample or every operator entry as an independent network weight.
+
+The bounded update is
+\begin{equation}\label{eq:wavelet_parameter_update}
+\boldsymbol{\theta}^{(q+1)}=\Pi_{\Theta}\!\left[
+\boldsymbol{\theta}^{(q)}+\eta_q\,
+\operatorname{clip}(\Delta\boldsymbol{\theta}_q,-d_{\max},d_{\max})\right],
+\end{equation}
+where $0<\eta_q<0.9$, $\Theta=[15,80]$ Hz, and $d_{\max}$ limits the change per block. Peak-normalized Ricker bases sampled every 5 Hz are smoothly interpolated with normalized Gaussian weights, and the wavelet/operator are regenerated after every update. The stationary model uses one frequency; the locally varying model linearly interpolates two endpoint frequencies.
+
+\subsection{Self-supervised objective and seismic reconstructions}
+
+With $Q=9$ and one proximal step per block, the coupled parameter set $\{a_q,\lambda_q,\eta_q\}_{q=1}^{9}$ contains 27 scalars; operator entries are never independent parameters. Training minimizes
+\begin{equation}\label{eq:self_supervised_objective}
+\mathcal{L}_{\mathrm{self}}=
+\frac{\|\mathbf{X}-\mathbf{W}(\boldsymbol{\theta}^{(Q)})\mathbf{R}^{(Q)}\|_F^2}{nm}
++\xi\frac{\|\mathbf{R}^{(Q)}\|_1}{nm}.
+\end{equation}
+The stage parameters are shared across traces, whereas $\boldsymbol{\theta}$ adapts to each section through \eqref{eq:wavelet_parameter_update}. No true reflectivity, true wavelet, or paired high-resolution section is used in this objective. Two seismic outputs must be distinguished. For forward-model assessment, each recovered reflectivity is reconvolved through the operator used during its inversion:
+\begin{equation}\label{eq:forward_modeled_output}
+\widehat{\mathbf{X}}_{\mathrm{JWRNet}}=\widehat{\mathbf{W}}\widehat{\mathbf{R}}_{\mathrm{JWRNet}},
+\qquad
+\widehat{\mathbf{X}}_{\mathrm{ISTA}}=\mathbf{W}_{\mathrm{fixed}}\widehat{\mathbf{R}}_{\mathrm{ISTA}},
+\qquad
+\widehat{\mathbf{X}}_{\mathrm{LISTA}}=\mathbf{W}_{\mathrm{fixed}}\widehat{\mathbf{R}}_{\mathrm{LISTA}}.
+\end{equation}
+These forward-modeled sections are used in the main field comparison and spectral analysis. They measure how well each recovered factorization explains the observed band-limited data; spectral agreement is not interpreted as bandwidth enhancement. A separate common-target output can be formed for auxiliary resolution visualization,
+\begin{equation}\label{eq:target_wavelet_output}
+\widehat{\mathbf{S}}_{m,d}=\widetilde{\mathbf{W}}_{d}\widehat{\mathbf{R}}_{m,d},
+\qquad m\in\{\mathrm{LISTA},\mathrm{JWRNet}\},
+\end{equation}
+where the same target operator $\widetilde{\mathbf{W}}_{d}$ is applied to both methods within dataset $d$. Two auxiliary target definitions are examined: a prescribed-frequency target for resolution visualization and a data-derived shallow-reference operator fixed to the operator learned in the uppermost field window. These target-wavelet outputs are not training targets and are not treated as evidence that unobserved frequencies have been recovered. They are excluded from the main reconstruction metrics and spectra.
+
+\section{Stability of the finite-depth updates}\label{section:convergence}
+
+Because \eqref{eq:joint_wavelet_reflectivity_objective} couples wavelet and reflectivity, global convergence to a unique blind-deconvolution solution is not claimed. The implemented finite-depth mapping is controlled by a nonexpansive reflectivity branch and a damped, clipped, and projected wavelet branch. For $a_{qj}=\alpha_{qj}=\delta_{qj}$, the linear part of the proximal map contains $\mathbf{I}-a_{qj}\mathbf{G}_q$. Since $\mathbf{G}_q$ is positive semidefinite with eigenvalues in $[0,1]$, $0<a_{qj}<2$ gives
+\begin{equation}\label{eq:proximal_stability_result}
+\|\mathcal{T}_{qj}(\mathbf{U})-\mathcal{T}_{qj}(\mathbf{V})\|_F
+\leq\|\mathbf{U}-\mathbf{V}\|_F,
+\end{equation}
+because soft thresholding is nonexpansive. The learned implementation bounds $a_{qj}<1.5$ and keeps $\lambda_{qj}>0$.
+
+The damping in \eqref{eq:wavelet_gn_direction} makes the low-dimensional normal matrix positive definite even for a rank-deficient Jacobian. Clipping and projection yield
+\begin{equation}\label{eq:bounded_wavelet_step}
+\|\boldsymbol{\theta}^{(q+1)}-\boldsymbol{\theta}^{(q)}\|_2
+\leq \eta_q\sqrt{p}\,d_{\max}.
+\end{equation}
+Because the Ricker generator is continuously differentiable on compact $\Theta$, a finite $C_W$ satisfies
+\begin{equation}\label{eq:operator_lipschitz_bound}
+\|\mathbf{W}(\boldsymbol{\theta}^{(q+1)})-\mathbf{W}(\boldsymbol{\theta}^{(q)})\|_2
+\leq C_W\eta_q\sqrt{p}\,d_{\max}.
+\end{equation}
+Thus no block can produce an arbitrarily large change in either variable. These bounds do not remove joint-inversion non-uniqueness; peak normalization fixes scale, zero phase fixes the phase convention, and the low-dimensional model restricts the admissible operator set. The synthetic experiments therefore assess empirical wavelet recoverability within the assumed Ricker family.
+
+\section{Experiments}\label{section:experiments}
+
+\subsection{Experimental setup}
+
+The experiments comprise controlled zero-phase synthetic tests and four field seismic datasets. The synthetic traces contain 256 samples with a sampling interval of $0.002$~s and additive noise at 25~dB. Three independent random seeds (1701, 1702, and 1703) are used. Two wavelet-mismatch scenarios are considered. In the stationary case, the true wavelet is a peak-normalized 35-Hz zero-phase Ricker wavelet. In the time-varying case, the peak frequency follows
+\begin{equation}\label{eq:synthetic_frequency_path}
+f(u)=50-30u+5\sin(2\pi u)\ \mathrm{Hz},
+\qquad 0\leq u\leq1,
+\end{equation}
+while zero phase and peak normalization are retained. These two settings respectively test stationary wavelet recovery and low-dimensional adaptation to smooth nonstationarity.
+
+The JWRNet fixed-depth model uses $Q=9$ coupled reconstruction blocks and one sparse-reflectivity update in each block. The stationary configuration estimates one peak frequency, whereas the time-varying configuration estimates two endpoint frequencies that define a linearly varying path and are subsequently refined by the residual-driven updates. The admissible frequency range is $[15,80]$~Hz. The differentiable wavelet generator uses peak-normalized zero-phase Ricker bases sampled every 5~Hz over this interval. A small frequency bank supplies the initial point: 20--60~Hz at 5-Hz intervals for the stationary benchmark, and the Cartesian product of starting frequencies $\{40,45,50,55,60\}$~Hz and ending frequencies $\{15,20,25,30,35\}$~Hz for the time-varying benchmark. Figure~\ref{fig:wavelet_recovery} additionally reports a stricter stationary initialization test in which a true 30-Hz wavelet is deliberately initialized at 20~Hz; this test bypasses the bank to evaluate sensitivity to a larger initialization mismatch, while all training and stability settings remain unchanged. The Gauss--Newton Jacobian is evaluated using a 0.5-Hz centered finite difference; the update is clipped to $d_{\max}=3$~Hz per block. The curvature-scaled damping factors are $3\times10^{-3}$ for the stationary model and $6\times10^{-3}$ for the endpoint model.
+
+For the controlled experiments, the 27 coupled stagewise scalars are optimized without reflectivity labels using Adam with a learning rate of $3\times10^{-3}$, a maximum of 80 epochs, gradient clipping at 5, and early stopping with a patience of 15 epochs after epoch 35. The sparsity weight in \eqref{eq:self_supervised_objective} is $\xi=10^{-4}$. Alternating traces are used for self-supervised training and all traces are used for evaluation. The coefficient $a_q$ is bounded to $(0,1.5)$, the wavelet update factor $\eta_q$ is bounded to $(0,0.9)$, and the positive $\lambda_q$ values are initialized geometrically from $0.01$ to $0.001$.
+
+We apply nine iterations of standard ISTA to the $\ell_1$-regularized sparse-spike deconvolution objective $\frac12\|\mathbf{W}\mathbf{R}-\mathbf{X}\|_F^2+0.005\|\mathbf{R}\|_1$, hereafter denoted ISTA-SSD, with step size $0.99/\|\mathbf{W}\|_2^2$ \citep{Daubechies2004IterativeThresholding,Beck2009FISTA}. This baseline uses the same number of reflectivity updates as JWRNet but has no training, momentum, or wavelet adaptation. ISTA-SSD uses a fixed 50-Hz zero-phase Ricker operator in the controlled and field tests. On Marmousi2, it uses the same validation-selected 35-Hz operator as LISTA, so both fixed-wavelet baselines receive the correct peak frequency.
+
+A classical nine-stage LISTA network provides the supervised unfolding baseline \citep{Gregor2010LISTA,Mache2021Durin}. In the controlled and Marmousi2 tests, it uses a zero-phase Ricker operator, sparsity parameter $0.005$, 1800/300 supervised training/validation samples, learning rate $10^{-3}$, batch size 128, and at most 24 epochs with early stopping. Its fixed frequency is 50~Hz in the controlled mismatch tests and is validation-selected from 20--60~Hz at 5-Hz intervals for Marmousi2, producing LISTA-Tuned. The field figures instead use archived full-length checkpoints trained with sparsity parameter $0.02$, 1500/300 samples, learning rate $10^{-3}$, and at most 30 epochs with early stopping; the selected epochs are 28--30. Kumano and Lulia share the 400-sample model, whereas Lu203 and TP use the 501- and 240-sample models.
+
+The field datasets are Kumano (Kumano Basin, Nankai Trough), Lu203 (Luzhou block, Sichuan Basin), proprietary Lulia, and TP (Teapot Dome, Wyoming), with sample-by-trace sizes $400\times608$, $501\times879$, $400\times592$, and $240\times352$, respectively. Because the supplied arrays lack verified sampling-interval metadata, field Hz labels use the code's nominal 2-ms grid; this affects physical frequency scaling but not sample-domain outputs or time-domain metrics. Only JWRNet uses 256-sample windows, a 128-sample hop, and Hann fusion; TP is reflection-padded from 240 to 256 samples and cropped back. Traces are peak-normalized and rescaled within each JWRNet window. ISTA-SSD and LISTA process each complete trace with a fixed 50-Hz operator and no window fusion; ISTA-SSD uses nine iterations and $\lambda=0.005$, whereas LISTA uses its length-matched checkpoint. The JWRNet stage parameters are not refitted to field data: deployment uses $a_q=0.99$, $\eta_q=0.5$, and a geometric $\lambda_q$ schedule from $0.01$ to $0.001$, while the peak frequency adapts in each window through the residual-driven Gauss--Newton update. The main field figures and spectra use \eqref{eq:forward_modeled_output}. One full-section least-squares gain is used only for field NRMSE and display; the Pearson correlation coefficient is calculated directly from the mean-centered sections, with no trace-wise gain. The auxiliary outputs in \eqref{eq:target_wavelet_output} do not enter inversion or the main reconstruction metrics. The implementation uses Python 3.12, PyTorch 2.5.1, and CUDA 12.4.
+
+\subsection{Controlled wavelet-recovery analysis}
+
+Reflectivity recovery is evaluated using gain-aligned NRMSE, the Pearson correlation coefficient, and a support-recovery F1 score. Operator recovery is evaluated using gain-aligned $W$-NRMSE and peak-frequency RMSE. The scalar $g^{\star}=\langle\widehat{\mathbf{r}},\mathbf{r}\rangle/(\|\widehat{\mathbf{r}}\|_2^2+\varepsilon)$ is applied only for NRMSE; the Pearson coefficient is computed from the de-meaned estimate and reference. For each trace, reference events satisfy $|r_i|\geq0.005$. The same number of largest-magnitude estimated coefficients is selected, followed by one-to-one matching within $\pm1$ sample. The resulting F1 score measures support recovery rather than continuous image similarity. Marmousi2 SSIM is averaged over test windows. Operator NRMSE uses optimal scalar alignment, whereas peak-frequency RMSE is computed directly from the reference and estimated peak-frequency trajectories. Table~\ref{tab:synthetic_wavelet_recovery} reports averages over the three random seeds.
+
+\begin{table}
+\centering
+\caption{Controlled zero-phase tests. Lower NRMSE/RMSE and higher correlation/F1 are better.}
+\label{tab:synthetic_wavelet_recovery}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Scenario & Method & $R$-NRMSE & Corr. & F1 & $W$-NRMSE & $f_{\mathrm{peak}}$ RMSE (Hz) \\
+\midrule
+Stationary & LISTA (50 Hz) & 0.8991 & 0.4377 & 0.2486 & 0.5153 & 15.00 \\
+35 Hz & ISTA (9 iterations, 50 Hz) & 0.8723 & 0.4888 & \textbf{0.2599} & 0.5153 & 15.00 \\
+ & JWRNet & \textbf{0.8515} & \textbf{0.5243} & 0.2584 & \textbf{0.1175} & \textbf{2.87} \\
+\addlinespace
+Time-varying & LISTA (50 Hz) & 0.9449 & 0.3273 & 0.2455 & 0.7056 & 18.99 \\
+ & ISTA (9 iterations, 50 Hz) & 0.9092 & 0.4163 & 0.2515 & 0.7056 & 18.99 \\
+ & JWRNet & \textbf{0.8780} & \textbf{0.4787} & \textbf{0.2660} & \textbf{0.2784} & \textbf{4.46} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+JWRNet gives the lowest reflectivity and operator errors against both fixed-wavelet baselines. In the stationary benchmark, $R$-NRMSE is 0.8991 for LISTA, 0.8723 for ISTA-SSD, and 0.8515 for JWRNet; ISTA-SSD has a marginally higher support-recovery F1 score (0.2599 versus 0.2584). In the varying benchmark, the JWRNet $R$-NRMSE is 0.8780, compared with 0.9092 for ISTA-SSD and 0.9449 for LISTA, while peak-frequency RMSE decreases from 18.99 to 4.46~Hz. Because two endpoints can represent only a linear path, the varying result is retained quantitatively rather than plotted as if the local curvature were recovered. Figure~\ref{fig:wavelet_recovery} instead visualizes the additional 10-Hz stationary initialization test. Across three noise realizations, the learned frequency is $28.761\pm0.005$~Hz for a true value of 30~Hz; the representative block trajectory moves monotonically from 20 to 28.76~Hz.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.94\textwidth]{Fig_2.pdf}
+    \caption{Stationary initialization-stress result with a true 30-Hz wavelet and a deliberately mismatched 20-Hz initialization: (a) initial, true, and learned wavelets; and (b) peak-frequency evolution through the nine coupled reconstruction blocks.}
+    \label{fig:wavelet_recovery}
+\end{figure}
+
+\subsection{Marmousi2 quantitative benchmark}\label{section:marmousi2}
+
+A more structurally complex synthetic benchmark was constructed from the Marmousi2 reflectivity model. The first 512 traces and 1536 time samples were divided into six non-overlapping 256-sample windows per trace. Traces 0--255, 256--319, and 320--511 were used for training, validation, and testing, respectively, yielding 1152 test windows. A peak-normalized 35-Hz zero-phase Ricker wavelet and 25-dB additive Gaussian noise were used to generate the seismic data. The stagewise scalars were initialized from the controlled stationary checkpoint and then fine-tuned self-supervised using only Marmousi2 seismic observations. Each noise realization used 384 spatially distributed training windows and 96 validation windows, a learning rate of $10^{-3}$, at most 50 epochs, and early stopping; reflectivity labels were not used in this optimization. The fixed frequency for ISTA-SSD and LISTA was selected from 20--60~Hz at 5-Hz intervals according to validation reflectivity NRMSE. This selected 35~Hz, so both fixed-wavelet baselines received the correct frequency; LISTA additionally used offline labeled sparse-spike training.
+
+\input{marmousi2_table.tex}
+
+As summarized in Table~\ref{tab:marmousi2_quantitative}, despite not using reflectivity labels or the true wavelet, JWRNet attains the lowest reflectivity NRMSE (0.8552), highest correlation (0.5185), highest SSIM (0.8148), and lowest noise-free seismic reconstruction NRMSE (0.0934). The iteration-matched ISTA-SSD baseline gives 0.8630, 0.5053, 0.8078, and 0.1271, respectively, while LISTA-Tuned gives 0.8651, 0.5019, 0.7431, and 0.1157. LISTA-Tuned retains the highest support-recovery F1 score (0.4153 versus 0.3838 for JWRNet), indicating a stronger tendency to retain isolated high-amplitude spikes. The learned peak frequency is 37.94~Hz, corresponding to a 2.94-Hz error, and the gain-aligned learned-operator NRMSE is 0.0822. Thus the advantage over ISTA-SSD with the same number of reflectivity updates is modest but consistent across section-scale metrics, while both fixed-wavelet baselines receive the correct validation-selected frequency.
+
+To isolate the contributions of blockwise coupling and learned stage parameters, a compact ablation study was conducted using the same three noise realizations. The fixed-wavelet variant retains the learned proximal parameters but holds the wavelet at its 40-Hz initialization. The sequential variant first completes all nine reflectivity updates with this fixed wavelet and then applies a single terminal Gauss--Newton wavelet update without feeding the updated wavelet back to the reflectivity estimate. The fixed-stage variant retains blockwise joint wavelet--reflectivity updates but uses preset values $a_q=0.99$, $\eta_q=0.5$, and the geometric threshold schedule from $0.01$ to $0.001$.
+
+\input{marmousi2_ablation_table.tex}
+
+As shown in Table~\ref{tab:marmousi2_ablation}, the full method achieves the lowest reflectivity NRMSE, the highest correlation and SSIM, and the lowest noise-free seismic reconstruction NRMSE. The fixed-wavelet and sequential variants yield identical reflectivity metrics because the sequential terminal wavelet correction is not fed back into reflectivity reconstruction; it only slightly improves the reconstructed seismic and operator error. The fixed-stage variant attains the lowest operator NRMSE but degrades reflectivity structure and data reconstruction. This result indicates that accurate wavelet recovery alone is insufficient and that the learned stagewise parameters help balance sparse reflectivity recovery with data consistency.
+
+Figure~\ref{fig:marmousi2_quantitative} focuses on samples 900--1399, the contiguous 500-sample interval with the highest mean absolute ground-truth reflectivity; this method-independent crop removes the low-information shallow interval and makes the structural differences legible at journal scale. The LISTA result contains more small-amplitude reflection events, whereas the JWRNet result preserves the major reflector geometry more continuously. Panels (d)--(f) compare noise-free seismic reconstructions on three spatially even test traces selected before examining either method's errors. Without per-trace gain adjustment, the JWRNet reconstruction gives lower NRMSE on all three traces (0.0926, 0.0987, and 0.0895) than LISTA-Tuned (0.1142, 0.1362, and 0.1164). To evaluate sensitivity to a larger initialization mismatch, panels (g) and (h) report a separate 25-Hz initialization stress test on the same Marmousi2 data and training protocol; this diagnostic is not used for panels (a)--(f) or Table~\ref{tab:marmousi2_quantitative}, which retain the 40-Hz primary configuration. Across three noise realizations, the stress-test frequency progresses monotonically through the nine blocks to $31.863\pm0.001$~Hz, reducing the error relative to the true 35-Hz wavelet from 10.00 to 3.137~Hz (68.6\%). Reflectivity sections are globally gain aligned to the ground truth only for visualization; the trace reconstructions and all primary quantitative results use the evaluation definitions described above.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.98\textwidth]{Fig_3.pdf}
+    \caption{Marmousi2 comparison for a representative 25-dB noise realization. (a)--(c) Ground-truth, LISTA-Tuned, and JWRNet reflectivity over the method-independent 500-sample crop (samples 900--1399); (d)--(f) noise-free seismic reconstructions on spatially even test traces 352, 416, and 480, with NRMSE reported as LISTA/JWRNet; and (g)--(h) an independent 25-Hz initialization stress test showing the true, initial, and learned wavelets and the mean blockwise frequency trajectory over three noise realizations. The primary results in (a)--(f) and Table~\ref{tab:marmousi2_quantitative} retain the 40-Hz initialization.}
+    \label{fig:marmousi2_quantitative}
+\end{figure}
+
+\subsection{Field-data results}
+
+\paragraph{Kumano.} Figure~\ref{fig:kumano} shows that fixed-wavelet ISTA-SSD suppresses many intermediate and weak events (NRMSE 0.542; Pearson correlation coefficient 0.840). LISTA retains more of this texture (0.374; 0.927), whereas the JWRNet learned-operator reconstruction follows the observation most closely (0.267; 0.964). The difference is visible in both common windows, particularly in the continuity and relative strength of weaker events.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.94\textwidth]{Fig_4.pdf}
+    \caption{Kumano observed and forward-modeled seismic sections. The top row shows the observation, ISTA with nine iterations ($\mathbf{W}_{50}\widehat{\mathbf{R}}_{\mathrm{ISTA}}$), LISTA ($\mathbf{W}_{50}\widehat{\mathbf{R}}_{\mathrm{LISTA}}$), and JWRNet ($\widehat{\mathbf{W}}\widehat{\mathbf{R}}_{\mathrm{JWRNet}}$); the lower rows show two common zoom windows. Each reconstructed section is gain aligned once to the full observed section, with no trace-wise adjustment.}
+    \label{fig:kumano}
+\end{figure}
+
+\paragraph{Lu203.} All three reconstructions preserve the major reflector geometry in Fig.~\ref{fig:lu203}. ISTA-SSD gives NRMSE 0.298 and Pearson correlation coefficient 0.955; the JWRNet result improves these to 0.122 and 0.993, while LISTA remains closest to the observation at 0.091 and 0.996. The learned-operator output is slightly smoother and weak high-frequency events are reduced, so this dataset continues to expose the limitations of the one-parameter zero-phase Ricker family and the shared sparsity schedule.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.94\textwidth]{Fig_5.pdf}
+    \caption{Lu203 observed and forward-modeled seismic sections, using the layout and operator definitions in Fig.~\ref{fig:kumano}.}
+    \label{fig:lu203}
+\end{figure}
+
+\paragraph{Lulia.} In Fig.~\ref{fig:lulia}, all methods reproduce the dense reflection pattern and lateral continuity. ISTA-SSD gives NRMSE 0.125 and Pearson correlation coefficient 0.992, the JWRNet reconstruction improves them to 0.109 and 0.994, and LISTA remains closest to the observation at 0.057 and 0.998. Because the learned mean frequency is close to 50~Hz, the remaining differences are attributable more to the sparse representation than to a large wavelet-frequency correction.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.94\textwidth]{Fig_6.pdf}
+    \caption{Lulia observed and forward-modeled seismic sections, using the layout and operator definitions in Fig.~\ref{fig:kumano}.}
+    \label{fig:lulia}
+\end{figure}
+
+\paragraph{TP.} Figure~\ref{fig:tp} shows that all methods preserve the principal reflectors and lateral continuity, although ISTA-SSD attenuates more small-amplitude reflection events (NRMSE 0.350; Pearson correlation coefficient 0.937). The JWRNet forward-modeled reconstruction gives a small improvement over LISTA, with NRMSE decreasing from 0.218 to 0.207 and correlation increasing from 0.976 to 0.978. The gain is modest but is consistent with adapting the mean wavelet frequency above the fixed 50-Hz assumption.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.94\textwidth]{Fig_7.pdf}
+    \caption{TP observed and forward-modeled seismic sections, using the layout and operator definitions in Fig.~\ref{fig:kumano}.}
+    \label{fig:tp}
+\end{figure}
+
+\subsection{Spectral analysis of forward-modeled sections}
+
+Figure~\ref{fig:spectrum} compares section-averaged normalized amplitude spectra. Before the Fourier transform, each trace is de-meaned and multiplied by a Hann window. Spectral power is averaged over all traces, converted to root-mean-square amplitude, and normalized by its maximum; no frequency interval is manually rescaled. This section-wise procedure is less sensitive to a single anomalous trace than a single-trace spectrum and reduces leakage caused by finite record length.
+
+Figure~\ref{fig:spectrum} uses the forward-modeled reconstructions in \eqref{eq:forward_modeled_output}. ISTA-SSD with nine iterations shows the strongest high-frequency attenuation among the fixed-wavelet results, with pronounced high-frequency attenuation on Kumano and TP. The learned operator follows the principal spectral peaks on all four datasets and is substantially closer on Kumano. LISTA remains closer on Lu203 and Lulia; on TP, JWRNet slightly improves the time-domain reconstruction even though its extreme high-frequency tail is lower. These dataset-dependent differences are consistent with the section metrics. Because each reconstructed spectrum reflects its inversion operator, spectral overlap is evidence of forward-model consistency, not of frequency-band expansion.
+
+Supplementary Fig.~S2 reconvolves both reflectivity estimates with the dataset's shallowest-window operator. For JWRNet, the $-6$-dB upper-edge/bandwidth changes relative to the observation are $-13.34/-14.63$, $+4.43/+3.62$, $+4.29/+3.86$, and $-0.18/-0.23$~Hz on Kumano, Lu203, Lulia, and TP. LISTA's bandwidth changes are $-60.54$, $-9.88$, $+0.43$, and $-12.31$~Hz; its 18.81-Hz TP upper-edge increase accompanies a still larger lower-edge shift and hence band narrowing. Only Lu203 and Lulia show modest upper-band extension for JWRNet; neither method shows consistent bandwidth broadening across all four datasets. The primary controlled evidence for deconvolution quality remains the ground-truth Marmousi2 reflectivity comparison; noise-free seismic traces evaluate reconstruction fidelity. Supplementary Figs.~S1 and S2 remain prescribed- and shallow-reference visualizations.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.92\textwidth]{Fig_8.pdf}
+    \caption{Section-averaged RMS amplitude spectra of the four field datasets. Each trace is de-meaned and Hann-windowed before spectral averaging. ISTA-SSD and LISTA use a fixed 50-Hz operator, whereas JWRNet uses the wavelet estimated in each window. The spectra assess forward-model consistency and are not measures of bandwidth enhancement.}
+    \label{fig:spectrum}
+\end{figure}
+
+\subsection{Discussion}
+
+The controlled experiments isolate wavelet mismatch and compare the estimated peak frequencies with their known references. The stationary test demonstrates recovery within a one-parameter Ricker family, while the varying test shows that two endpoint frequencies can capture the principal nonstationary trend. The remaining local mismatch is expected because the true trajectory contains a sinusoidal perturbation that cannot be represented exactly by a linear two-endpoint model. The results demonstrate empirical recoverability within the assumed Ricker family under zero-phase and peak-normalization constraints; they do not establish uniqueness for general blind deconvolution.
+
+In the Marmousi2 benchmark, ISTA-SSD and LISTA-Tuned are supplied with the validation-selected 35-Hz wavelet, which coincides with the ground truth, whereas JWRNet learns its wavelet from seismic reconstruction alone. With the same nine reflectivity updates, JWRNet improves NRMSE, correlation, SSIM, and noise-free seismic reconstruction over ISTA-SSD; the margins are modest but consistent. LISTA retains the highest support-recovery F1 score, showing that isolated-spike detection and section-scale structural preservation are not equivalent criteria. The ablation further clarifies the mechanism: a terminal wavelet correction cannot improve the already completed reflectivity estimate, and preset joint stages can estimate the wavelet accurately without providing the best reflectivity. The ablation shows that blockwise feedback and learned stage parameters affect different parts of the reconstruction.
+
+For field data, the 27 stage parameters are kept fixed after synthetic training. The 27 stage parameters are not refitted to any field section, and only the low-dimensional wavelet parameters adapt within each window. On the nominal 2-ms processing grid, the mean learned frequencies are 72.57, 27.77, 47.45, and 63.04~Hz for Kumano, Lu203, Lulia, and TP, respectively. Consequently, forcing every JWRNet reflectivity estimate through a 50-Hz display wavelet would lower the effective reconstruction frequency for Kumano and TP, change little for Lulia, and raise it sharply for Lu203. Using the learned operator gives lower reconstruction NRMSE than ISTA-SSD with nine iterations on all four datasets and lower error than LISTA on Kumano and TP, although Lu203 and Lulia still favor LISTA. Thus adaptive wavelet learning is useful but not uniformly superior. A single peak-frequency description and a unified sparsity schedule remain insufficient for every survey; phase rotation, asymmetric wavelets, complex spectral shapes, rapid vertical variation, and spatially varying noise can all violate the adopted model. The common-target outputs are therefore kept auxiliary and are not used to claim field recovery of unobserved high frequencies. The zero-phase Ricker parameterization reduces operator ambiguity but cannot represent phase rotation, asymmetric wavelets, or more complex spectral shapes.
+
+\section{Conclusions}\label{section:conclusion}
+
+JWRNet alternates proximal reflectivity updates with damped Gauss--Newton updates of a peak-normalized, zero-phase Ricker wavelet. The training objective uses only the observed seismic section and does not require reflectivity labels or the true wavelet.
+
+The controlled tests recover the stationary peak frequency and the main trend of the nonstationary peak-frequency trajectory. On Marmousi2, JWRNet gives modest improvements over ISTA-SSD with the same nine reflectivity updates and over validation-tuned LISTA for section-scale NRMSE, Pearson correlation, SSIM, and noise-free seismic reconstruction NRMSE. For the field datasets, JWRNet produces lower reconstruction NRMSE than ISTA-SSD in all four cases and lower NRMSE than LISTA for Kumano and TP, while LISTA remains closer for Lu203 and Lulia. No consistent bandwidth broadening is observed across all four field datasets.
+
+The current zero-phase Ricker parameterization cannot represent phase rotation, asymmetric wavelets, or complex spectral shapes. Extending the wavelet family while retaining a small number of physically interpretable parameters is the main direction for further work.
+
+\bibliographystyle{cas-model2-names}
+\bibliography{bibliography}
+
+\end{document}

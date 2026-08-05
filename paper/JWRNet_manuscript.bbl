@@ -1,0 +1,274 @@
+\begin{thebibliography}{30}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Adler et~al.(2021)Adler, Araya-Polo and
+  Poggio}]{Adler2021DeepSeismicInverse}
+\bibinfo{author}{Adler, A.}, \bibinfo{author}{Araya-Polo, M.},
+  \bibinfo{author}{Poggio, T.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Deep learning for seismic inverse problems: Toward
+  the acceleration of geophysical analysis workflows}.
+\newblock \bibinfo{journal}{IEEE Signal Processing Magazine}
+  \bibinfo{volume}{38}, \bibinfo{pages}{89--119}.
+%Type = Inproceedings
+\bibitem[{Alfarraj and AlRegib(2019)}]{Alfarraj2019Semi}
+\bibinfo{author}{Alfarraj, M.}, \bibinfo{author}{AlRegib, G.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Semi-supervised learning for acoustic impedance
+  inversion}, in: \bibinfo{booktitle}{SEG Technical Program Expanded Abstracts
+  2019}, \bibinfo{publisher}{Society of Exploration Geophysicists}. pp.
+  \bibinfo{pages}{2298--2302}.
+\newblock \DOIprefix\doi{10.1190/segam2019-3215902.1}.
+%Type = Article
+\bibitem[{Beck and Teboulle(2009)}]{Beck2009FISTA}
+\bibinfo{author}{Beck, A.}, \bibinfo{author}{Teboulle, M.},
+  \bibinfo{year}{2009}.
+\newblock \bibinfo{title}{A fast iterative shrinkage-thresholding algorithm for
+  linear inverse problems}.
+\newblock \bibinfo{journal}{SIAM Journal on Imaging Sciences}
+  \bibinfo{volume}{2}, \bibinfo{pages}{183--202}.
+%Type = Book
+\bibitem[{Brown(2011)}]{Brown2011Interpretation}
+\bibinfo{author}{Brown, A.R.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Interpretation of Three-Dimensional Seismic Data}.
+\newblock \bibinfo{edition}{7} ed., \bibinfo{publisher}{American Association of
+  Petroleum Geologists and Society of Exploration Geophysicists},
+  \bibinfo{address}{Tulsa, OK}.
+%Type = Article
+\bibitem[{Chai et~al.(2021)Chai, Tang, Lin, Yan, Gu, Peng, Sun and
+  Cao}]{Chai2021Deep}
+\bibinfo{author}{Chai, X.T.}, \bibinfo{author}{Tang, G.Y.},
+  \bibinfo{author}{Lin, K.}, \bibinfo{author}{Yan, Z.}, \bibinfo{author}{Gu,
+  H.M.}, \bibinfo{author}{Peng, R.H.}, \bibinfo{author}{Sun, X.D.},
+  \bibinfo{author}{Cao, W.J.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Deep learning for multitrace sparse-spike
+  deconvolution}.
+\newblock \bibinfo{journal}{Geophysics} \bibinfo{volume}{86},
+  \bibinfo{pages}{V207--V218}.
+%Type = Article
+\bibitem[{Chai et~al.(2014)Chai, Wang, Yuan, Zhao, Sun and
+  Wei}]{Chai2014Sparse}
+\bibinfo{author}{Chai, X.T.}, \bibinfo{author}{Wang, S.X.},
+  \bibinfo{author}{Yuan, S.Y.}, \bibinfo{author}{Zhao, J.G.},
+  \bibinfo{author}{Sun, L.Q.}, \bibinfo{author}{Wei, X.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Sparse reflectivity inversion for nonstationary
+  seismic data}.
+\newblock \bibinfo{journal}{Geophysics} \bibinfo{volume}{79},
+  \bibinfo{pages}{V93--V105}.
+%Type = Inproceedings
+\bibitem[{Chen et~al.(2019)Chen, Gao, Hou and Gao}]{Chen2019High}
+\bibinfo{author}{Chen, D.Y.}, \bibinfo{author}{Gao, J.H.},
+  \bibinfo{author}{Hou, Y.P.}, \bibinfo{author}{Gao, Z.Q.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{High resolution inversion of seismic wavelet and
+  reflectivity using iterative deep neural networks}, in:
+  \bibinfo{booktitle}{International Exposition and Annual Meeting}.
+\newblock \DOIprefix\doi{10.1190/segam2019-3216178.1}.
+%Type = Article
+\bibitem[{Chen et~al.(2021)Chen, Gao, Jiang, Gao and
+  Zhang}]{Chen2021Optimization}
+\bibinfo{author}{Chen, H.L.}, \bibinfo{author}{Gao, J.H.},
+  \bibinfo{author}{Jiang, X.D.}, \bibinfo{author}{Gao, Z.Q.},
+  \bibinfo{author}{Zhang, W.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Optimization-inspired deep learning high-resolution
+  inversion for seismic data}.
+\newblock \bibinfo{journal}{Geophysics} \bibinfo{volume}{86},
+  \bibinfo{pages}{R265--R276}.
+%Type = Article
+\bibitem[{Chen et~al.(2023)Chen, Sacchi, Lari, Gao and
+  Jiang}]{Chen2023Nonstationary}
+\bibinfo{author}{Chen, H.L.}, \bibinfo{author}{Sacchi, M.D.},
+  \bibinfo{author}{Lari, H.H.}, \bibinfo{author}{Gao, J.H.},
+  \bibinfo{author}{Jiang, X.D.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Nonstationary seismic reflectivity inversion based on
+  prior-engaged semisupervised deep learning method}.
+\newblock \bibinfo{journal}{Geophysics} \bibinfo{volume}{88},
+  \bibinfo{pages}{WA115--WA128}.
+%Type = Article
+\bibitem[{Daubechies et~al.(2004)Daubechies, Defrise and
+  De~Mol}]{Daubechies2004IterativeThresholding}
+\bibinfo{author}{Daubechies, I.}, \bibinfo{author}{Defrise, M.},
+  \bibinfo{author}{De~Mol, C.}, \bibinfo{year}{2004}.
+\newblock \bibinfo{title}{An iterative thresholding algorithm for linear
+  inverse problems with a sparsity constraint}.
+\newblock \bibinfo{journal}{Communications on Pure and Applied Mathematics}
+  \bibinfo{volume}{57}, \bibinfo{pages}{1413--1457}.
+%Type = Article
+\bibitem[{Gao et~al.(2022)Gao, Hu, Li, Chen, Jiang, Pan, Gao and Xu}]{Gao2022A}
+\bibinfo{author}{Gao, Z.Q.}, \bibinfo{author}{Hu, S.C.}, \bibinfo{author}{Li,
+  C.}, \bibinfo{author}{Chen, H.L.}, \bibinfo{author}{Jiang, X.D.},
+  \bibinfo{author}{Pan, Z.B.}, \bibinfo{author}{Gao, J.H.},
+  \bibinfo{author}{Xu, Z.B.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{A deep-learning-based generalized convolutional model
+  for seismic data and its application in seismic deconvolution}.
+\newblock \bibinfo{journal}{IEEE Transactions on Geoscience and Remote Sensing}
+  \bibinfo{volume}{60}, \bibinfo{pages}{1--17}.
+%Type = Inproceedings
+\bibitem[{Gregor and LeCun(2010)}]{Gregor2010LISTA}
+\bibinfo{author}{Gregor, K.}, \bibinfo{author}{LeCun, Y.},
+  \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Learning fast approximations of sparse coding}, in:
+  \bibinfo{booktitle}{Proceedings of the 27th International Conference on
+  Machine Learning}, pp. \bibinfo{pages}{399--406}.
+%Type = Article
+\bibitem[{Li et~al.(2022)Li, Wu and Hu}]{Li2022SeismicSRDenoising}
+\bibinfo{author}{Li, J.}, \bibinfo{author}{Wu, X.}, \bibinfo{author}{Hu, Z.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Deep learning for simultaneous seismic image
+  super-resolution and denoising}.
+\newblock \bibinfo{journal}{IEEE Transactions on Geoscience and Remote Sensing}
+  \bibinfo{volume}{60}, \bibinfo{pages}{1--11}.
+\newblock \DOIprefix\doi{10.1109/TGRS.2021.3057857}.
+%Type = Article
+\bibitem[{Lin et~al.(2024)Lin, Zhong, Cai, Li and Zhang}]{Lin2024SeisGAN}
+\bibinfo{author}{Lin, L.}, \bibinfo{author}{Zhong, Z.}, \bibinfo{author}{Cai,
+  C.}, \bibinfo{author}{Li, C.}, \bibinfo{author}{Zhang, H.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{SeisGAN}: Improving seismic image resolution and
+  reducing random noise using a generative adversarial network}.
+\newblock \bibinfo{journal}{Mathematical Geosciences} \bibinfo{volume}{56},
+  \bibinfo{pages}{723--749}.
+\newblock \DOIprefix\doi{10.1007/s11004-023-10103-8}.
+%Type = Article
+\bibitem[{Ma et~al.(2017)Ma, Wang, Yuan, Wang and Wen}]{Ma2017Multichannel}
+\bibinfo{author}{Ma, M.}, \bibinfo{author}{Wang, S.X.}, \bibinfo{author}{Yuan,
+  S.Y.}, \bibinfo{author}{Wang, J.J.}, \bibinfo{author}{Wen, J.X.},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Multichannel spatially correlated reflectivity
+  inversion using block sparse bayesian learning}.
+\newblock \bibinfo{journal}{Geophysics} \bibinfo{volume}{82},
+  \bibinfo{pages}{V191--V199}.
+%Type = Misc
+\bibitem[{Mache et~al.(2021)Mache, Pokala, Rajendran and
+  Seelamantula}]{Mache2021Durin}
+\bibinfo{author}{Mache, S.}, \bibinfo{author}{Pokala, P.K.},
+  \bibinfo{author}{Rajendran, K.}, \bibinfo{author}{Seelamantula, C.S.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{DuRIN}: A deep-unfolded sparse seismic reflectivity
+  inversion network}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2104.04704},
+  \href{http://arxiv.org/abs/2104.04704}{\tt arXiv:2104.04704}.
+%Type = Article
+\bibitem[{Monga et~al.(2021)Monga, Li and Eldar}]{Monga2021Unrolling}
+\bibinfo{author}{Monga, V.}, \bibinfo{author}{Li, Y.}, \bibinfo{author}{Eldar,
+  Y.C.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Algorithm unrolling: Interpretable, efficient deep
+  learning for signal and image processing}.
+\newblock \bibinfo{journal}{IEEE Signal Processing Magazine}
+  \bibinfo{volume}{38}, \bibinfo{pages}{18--44}.
+%Type = Article
+\bibitem[{Pan et~al.(2020)Pan, Yan, Lan, Badal and Qin}]{Pan2020Sparse}
+\bibinfo{author}{Pan, S.L.}, \bibinfo{author}{Yan, K.}, \bibinfo{author}{Lan,
+  H.Q.}, \bibinfo{author}{Badal, J.}, \bibinfo{author}{Qin, Z.Y.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{A sparse spike deconvolution algorithm based on a
+  recurrent neural network and the iterative shrinkage-thresholding algorithm}.
+\newblock \bibinfo{journal}{Energies} \bibinfo{volume}{13},
+  \bibinfo{pages}{3074}.
+%Type = Article
+\bibitem[{Pereg et~al.(2020)Pereg, Cohen and Vassiliou}]{Pereg2020Sparse}
+\bibinfo{author}{Pereg, D.}, \bibinfo{author}{Cohen, I.},
+  \bibinfo{author}{Vassiliou, A.A.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Sparse seismic deconvolution via recurrent neural
+  network}.
+\newblock \bibinfo{journal}{Journal of Applied Geophysics}
+  \bibinfo{volume}{175}, \bibinfo{pages}{103979}.
+%Type = Article
+\bibitem[{Ricker(1953)}]{Ricker1953Wavelets}
+\bibinfo{author}{Ricker, N.}, \bibinfo{year}{1953}.
+\newblock \bibinfo{title}{The form and laws of propagation of seismic
+  wavelets}.
+\newblock \bibinfo{journal}{Geophysics} \bibinfo{volume}{18},
+  \bibinfo{pages}{10--40}.
+%Type = Article
+\bibitem[{Taylor et~al.(1979)Taylor, Banks and
+  McCoy}]{Taylor1979deconverlotion}
+\bibinfo{author}{Taylor, H.L.}, \bibinfo{author}{Banks, S.C.},
+  \bibinfo{author}{McCoy, J.F.}, \bibinfo{year}{1979}.
+\newblock \bibinfo{title}{Deconvolution with the $\ell_1$ norm}.
+\newblock \bibinfo{journal}{Geophysics} \bibinfo{volume}{44},
+  \bibinfo{pages}{39--52}.
+%Type = Article
+\bibitem[{Velis(2008)}]{Velis2008Stochastic}
+\bibinfo{author}{Velis, D.R.}, \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{Stochastic sparse-spike deconvolution}.
+\newblock \bibinfo{journal}{Geophysics} \bibinfo{volume}{73},
+  \bibinfo{pages}{R1--R9}.
+%Type = Article
+\bibitem[{Wang et~al.(2016)Wang, Zhao, Gao, Xu, Fehler and
+  Jiang}]{Wang2016ToeplitzSSD}
+\bibinfo{author}{Wang, L.}, \bibinfo{author}{Zhao, Q.}, \bibinfo{author}{Gao,
+  J.}, \bibinfo{author}{Xu, Z.}, \bibinfo{author}{Fehler, M.},
+  \bibinfo{author}{Jiang, X.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Seismic sparse-spike deconvolution via
+  toeplitz-sparse matrix factorization}.
+\newblock \bibinfo{journal}{Geophysics} \bibinfo{volume}{81},
+  \bibinfo{pages}{V169--V182}.
+%Type = Article
+\bibitem[{Wang et~al.(2022)Wang, Wang, Lu, Ge and Yan}]{Wang2021Seismic}
+\bibinfo{author}{Wang, Y.Q.}, \bibinfo{author}{Wang, Q.}, \bibinfo{author}{Lu,
+  W.K.}, \bibinfo{author}{Ge, Q.}, \bibinfo{author}{Yan, X.F.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Seismic impedance inversion based on cycle-consistent
+  generative adversarial network}.
+\newblock \bibinfo{journal}{Petroleum Science} \bibinfo{volume}{19},
+  \bibinfo{pages}{147--161}.
+\newblock \DOIprefix\doi{10.1016/j.petsci.2021.09.038}.
+%Type = Book
+\bibitem[{Yilmaz(2001)}]{Yilmaz2001Seismic}
+\bibinfo{author}{Yilmaz, {\"O}.}, \bibinfo{year}{2001}.
+\newblock \bibinfo{title}{Seismic Data Analysis: Processing, Inversion, and
+  Interpretation of Seismic Data}.
+\newblock \bibinfo{edition}{2} ed., \bibinfo{publisher}{Society of Exploration
+  Geophysicists}, \bibinfo{address}{Tulsa, OK}.
+%Type = Article
+\bibitem[{Yin et~al.(2024)Yin, Xu, Yang and Wu}]{Yin2024SelfSupervisedDeconv}
+\bibinfo{author}{Yin, X.}, \bibinfo{author}{Xu, W.}, \bibinfo{author}{Yang,
+  Z.}, \bibinfo{author}{Wu, B.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Seismic blind deconvolution based on self-supervised
+  machine learning}.
+\newblock \bibinfo{journal}{Applied Sciences} \bibinfo{volume}{14},
+  \bibinfo{pages}{5214}.
+%Type = Article
+\bibitem[{Yu and Ma(2021)}]{Yu2021DeepLearningGeophysics}
+\bibinfo{author}{Yu, S.}, \bibinfo{author}{Ma, J.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Deep learning for geophysics: Current and future
+  trends}.
+\newblock \bibinfo{journal}{Reviews of Geophysics} \bibinfo{volume}{59},
+  \bibinfo{pages}{e2021RG000742}.
+%Type = Article
+\bibitem[{Yuan and Wang(2013)}]{Yuan2013Spectral}
+\bibinfo{author}{Yuan, S.Y.}, \bibinfo{author}{Wang, S.X.},
+  \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{Spectral sparse bayesian learning reflectivity
+  inversion}.
+\newblock \bibinfo{journal}{Geophysical Prospecting} \bibinfo{volume}{61},
+  \bibinfo{pages}{735--746}.
+%Type = Article
+\bibitem[{Zhang et~al.(2024)Zhang, Liu, Sun and Chen}]{Zhang2024SeisResoDiff}
+\bibinfo{author}{Zhang, H.R.}, \bibinfo{author}{Liu, Y.}, \bibinfo{author}{Sun,
+  Y.H.}, \bibinfo{author}{Chen, G.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Seisresodiff: Seismic resolution enhancement based on
+  a diffusion model}.
+\newblock \bibinfo{journal}{Petroleum Science} \bibinfo{volume}{21},
+  \bibinfo{pages}{3166--3188}.
+%Type = Article
+\bibitem[{Zhang and Castagna(2011)}]{Zhang2011Seismic}
+\bibinfo{author}{Zhang, R.}, \bibinfo{author}{Castagna, J.},
+  \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Seismic sparse-layer reflectivity inversion using
+  basis pursuit decomposition}.
+\newblock \bibinfo{journal}{Geophysics} \bibinfo{volume}{76},
+  \bibinfo{pages}{R147--R158}.
+
+\end{thebibliography}
