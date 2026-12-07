@@ -1,0 +1,6 @@
+dataset,samples,traces,type,raw_trace_min,raw_trace_max,source_overlap,nonzero_fraction,reflectivity_sha256
+Marmousi2-west,1536,256,new region of Marmousi2,800,3350,0,0.6937484741210938,94e35e6977f0286c6986b6065b7d3964596fa80c309ee1c9c9517f48b7831b2a
+Marmousi2-east,1536,256,new region of Marmousi2,10200,12750,0,0.44997914632161456,e9044a938d9d07f940e33af0d87a81fe3d00a78bcf33ae0bff70e7a869e57a87
+Folded,1536,256,new procedural synthetic geometry,,,0,0.056416829427083336,b56586231129d646e3478ce57fde9f247071d390d03221be8674e9d4870906f8
+Faulted,1536,256,new procedural synthetic geometry,,,0,0.056828816731770836,5fb102e365026e5e3d60c0e68c28f1170040e1621869bf58b0668aa321b4c6a9
+Pinchout,1536,256,new procedural synthetic geometry,,,0,0.06428019205729167,9c36665d9c5d62a2916d15947079b0e529d1a3b7d4ca1a09dd9b46170fe792f8

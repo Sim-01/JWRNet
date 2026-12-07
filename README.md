@@ -1,122 +1,116 @@
 # JWRNet
 
-Official implementation accompanying:
+**Physics-Informed Self-Supervised Joint Wavelet–Reflectivity Learning for Sparse Spike Deconvolution**
 
-**Physics-Informed Self-Supervised Joint Wavelet-Reflectivity Learning for Sparse Spike Deconvolution**
-
-JWRNet performs joint seismic-wavelet and sparse-reflectivity estimation with a fixed-depth reconstruction network. Each block applies one proximal reflectivity update and one damped Gauss-Newton update of the wavelet peak frequency. The wavelet is constrained to a peak-normalized, zero-phase parametric Ricker family. Training uses the observed seismic section and does not require reflectivity labels or the true seismic wavelet.
-
-## Contents
-
-- `src/jwrnet/`: JWRNet, LISTA, wavelet operators, metrics, and field-data utilities.
-- `experiments/`: quick verification, Marmousi2, LISTA tuning, ablation, and field-data entry points.
-- `configs/`: experiment settings.
-- `checkpoints/`: JWRNet and LISTA checkpoints used by the scripts.
-- `data/`: controlled synthetic data and the Marmousi2 reflectivity subset.
-- `results/`: archived CSV tables corresponding to the manuscript experiments.
-- `paper/`: synchronized manuscript source and PDF, including the retained architecture figure.
-- `tests/`: unit and smoke tests.
+JWRNet estimates sparse reflectivity and a parametric seismic wavelet from observed seismic data. Each reconstruction block consists of a proximal reflectivity update and a damped Gauss–Newton frequency update. The original network uses nine blocks and 27 learned stage scalars. This repository includes the revised experiments, data subsets and checkpoints associated with the manuscript.
 
 ## Installation
 
-### CPU or platform-default PyTorch
-
-```bash
-conda env create -f environment.yml
-conda activate jwrnet
-pip install -e .
-```
-
-### CUDA 12.4
-
-```bash
-conda env create -f environment-cuda.yml
-conda activate jwrnet
-pip install -e .
-```
-
-A pip installation is also supported:
+Use Python 3.12. The main reproduction scripts run on CPU.
 
 ```bash
 python -m venv .venv
-# Linux/macOS
-source .venv/bin/activate
 # Windows PowerShell
 # .venv\Scripts\Activate.ps1
-
-pip install -r requirements.txt
-pip install -e .
+# Linux/macOS
+# source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -e .
 ```
 
-For tests:
+For GPU training, install the PyTorch 2.5.1 CUDA build suitable for the local driver or use `environment-cuda.yml`. GPU training is not required to evaluate the released checkpoints.
+
+## Reproduce the main tables
+
+Run these commands from the repository root:
+
+| Manuscript section | Command | Output directory |
+|---|---|---|
+| Table 1: controlled stationary and time-varying tests | `python reproduce_table1.py` | `outputs/table1/` |
+| Table 2: Marmousi2 comparison | `python reproduce_table2.py` | `outputs/marmousi2/` |
+| Table 3: paired SSL-BD comparison | `python reproduce_table3.py` | `outputs/table3/` |
+| Table 4: coupling and stage-parameter ablation | `python reproduce_ablation.py` | `outputs/marmousi2/` |
+| Processing workflow (no field data needed) | `python reproduce_processing_demo.py` | `outputs/processing_demo/` |
+
+The original submission's tables were renumbered after adding the SSL-BD comparison. The ablation now appears in Table 4 and is evaluated together with Table 2; running both commands is optional.
+
+For Table 1, the six mode-specific checkpoints in `checkpoints/controlled_reproduced/` were regenerated using the documented alternating-trace training protocol, since the initial release contained only the stationary seed-1703 checkpoint. Their mean JWRNet metrics agree with the reported values at the manuscript precision. To repeat training instead of loading them:
 
 ```bash
-pip install -r requirements-dev.txt
+python reproduce_table1.py --retrain --epochs 80 --out outputs/table1_retrained
 ```
 
-The manuscript experiments used Python 3.12, PyTorch 2.5.1, and CUDA 12.4. The bundled tests and evaluation examples also run on CPU.
+For Table 2, the evaluation uses seeds 20260731–20260733 and the fixed +1500 JWRNet checkpoints and extended validation-selected LISTA checkpoints in `artifacts/`. The script generates Table 2, the ablation, and the Marmousi2 example figure, and checks the numerical results against the reference CSVs.
 
-## Quick verification
+For Table 3, the script evaluates the released SSL-BD checkpoint on CPU and independently rescores its saved GPU outputs. It also evaluates JWRNet using the same seed and observations. The SSL-BD implementation is an independent reproduction of Yin et al. (2024), not the authors' implementation. A difference in the legacy top-k F1 for tied zero amplitudes is documented in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). To repeat the 10,000-update SSL-BD training:
 
 ```bash
-python experiments/run_quick_demo.py
-pytest -q
+python experiments/revision/sslbd_fair_marmousi.py --scope test --mode mean_output --init centered_output --seed 20260731 --steps 10000 --device cuda --log-every 100 --eval-every 500 --out outputs/sslbd_training
 ```
 
-## Marmousi2 experiments
+Use `--device cpu` if CUDA is unavailable; full training on CPU can be slow. The reference comparison uses the final update, not a ground-truth-selected intermediate checkpoint.
 
-Run one self-supervised JWRNet experiment:
+## Processing a seismic section
+
+`reproduce_processing_demo.py` uses the held-out Marmousi2 reflectivity, convolves it with a 35-Hz Ricker wavelet and adds 25-dB noise to create a continuous section. It then applies the same field processing sequence:
+
+- 256-sample windows, 128-sample hop, last-window coverage and short-section padding.
+- Per-trace peak normalization, a shared observation-selected initial frequency, original amplitude restoration and positive Hann overlap-add.
+- Native waveform fit using a single least-squares gain.
+- Common whole-section Ormsby reconvolution (nominal grid corners 10/25/130/160 Hz, equivalent to 0.02/0.05/0.26/0.32 cycles/sample), followed by RMS matching for display.
+- Hann-tapered RMS spectra, power-weighted centroid, central 90% energy bandwidth and high-frequency power fraction.
+
+The script produces arrays, the window-level frequencies, summary CSVs and figures. For a locally authorized section, supply a NumPy array in samples-by-traces order:
 
 ```bash
-python experiments/run_marmousi2.py --seed 20260731
+python reproduce_processing_demo.py --input local_data/section.npy --out outputs/my_section
 ```
 
-Run the validation-tuned LISTA peak-frequency search:
+For an NPZ with several arrays, also supply `--array-key`. Frequencies are reported on the model's nominal 2-ms grid and in cycles/sample. Conversion to physical Hz requires the acquisition sampling interval. The native data-fit metric does not establish field reflectivity accuracy. No field seismic arrays are distributed.
+
+## Supplementary evaluations
 
 ```bash
-python experiments/run_lista_tuning.py
+python experiments/revision/independent_validation.py --cached-data
+python experiments/revision/summarize_independent_validation.py
+python experiments/revision/wavelet_diagnostic.py
+python experiments/revision/phase_replay.py
+python experiments/revision/sparsity_replay.py
+python experiments/revision/initialization_diagnostic.py
 ```
 
-Run the three-seed ablation:
+The first two commands cover the five held-out sections and four frequency/noise conditions. The following three cover the wavelet mismatch, phase and threshold diagnostics. The last reproduces the frequency-bank and endpoint sensitivity (Table S5, Fig. S8). They use supplied data and frozen checkpoints. On a CPU, the full wavelet and independent-validation sweeps can take several minutes.
+
+The archived training and transfer curves (Fig. S3) can be redrawn without retraining:
 
 ```bash
-python experiments/run_marmousi2_ablation.py
+python experiments/revision/render_e5_diagnostics.py outputs/training_diagnostics
 ```
 
-Outputs are written to `outputs/`, which is excluded from version control. Archived manuscript values are stored under `results/`.
+Optional field diagnostics accept an authorized four-array NPZ via the environment variable `JWRNET_FIELD_NPZ` (default: `local_data/field_sections.npz`); append the argument `field` to the three wavelet/phase/sparsity scripts. Arrays must be named `Kumano`, `Lu203`, `Lulia` and `TP`. Field retraining and figure generation additionally require the local observations and private SSL-BD output archive. The archive replay entry point is `experiments/revision/preview_sslbd_field.py --archive PATH_TO_ARCHIVE.zip`; provide original field arrays in `local_data/` or set `JWRNET_FIELD_DIR`. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for file conventions.
 
-## Field-section entry point
+## Training
 
-Field data are not redistributed. For a locally licensed NumPy array in `[samples, traces]` order:
+Recreate the +1500-epoch warm-start training for one seed:
 
 ```bash
-python experiments/run_field_template.py section.npy \
-  --sample-interval 0.002 \
-  --output outputs/field_result.npz
+python experiments/revision/long_marmousi_training.py --seed 20260731 --epochs 1500
 ```
 
-The script applies 256-sample windows, 128-sample overlap, Hann-weighted fusion, frequency-bank initialization, and residual-driven peak-frequency updates. The sampling interval is configurable because physical frequency values depend on the time sampling of the input section.
+Repeat with seeds 20260732 and 20260733. The experiment starts from the original Marmousi2 checkpoint and restarts Adam, as the initial optimizer state is not available. Extended LISTA checkpoints can be trained with `python experiments/revision/extend_lista_fair.py --freq 35 --epochs 200` (frequencies 30, 35, 40, 50, 55, 60 Hz). New outputs are separate from the supplied checkpoints.
 
-## Data conventions
+## Repository contents
 
-- Arrays use `[samples, traces]` unless a script states otherwise.
-- The bundled Marmousi2 subset contains 512 traces.
-- The benchmark uses the first 1536 samples and six non-overlapping 256-sample windows per trace.
-- Traces 0-255, 256-319, and 320-511 are used for training, validation, and testing.
-- A peak-normalized 35-Hz zero-phase Ricker wavelet and 25-dB Gaussian noise generate the benchmark observations.
+- `src/jwrnet/`: operator, model, metric and inference implementation.
+- `data/`: controlled data and Marmousi2 reflectivity subset.
+- `checkpoints/`: original, reproduced controlled and SSL-BD checkpoints.
+- `artifacts/`: extended checkpoints, training records, independent reflectivity and source attribution.
+- `experiments/`: original examples and revised experiment implementations.
+- `results/reference/`: reported and archived numerical results.
+- `results/verification/`: numerical replay records.
 
-See `data/README.md` and `DATA_NOTICE.md` before redistributing data files.
+The original examples remain for reference; use the root-level reproduction commands for the revised manuscript. In Spyder, set the working directory to the repository root, open a root-level reproduction script and run it. No hard-coded drive paths are required.
 
-## Manuscript
+## Data and license
 
-```bash
-cd paper
-pdflatex -interaction=nonstopmode JWRNet_manuscript.tex
-pdflatex -interaction=nonstopmode JWRNet_manuscript.tex
-```
-
-The checked-in `.bbl` allows compilation without rerunning BibTeX.
-
-## License and citation
-
-The source code is released under the MIT License. This license does not replace the terms of third-party datasets. Citation metadata are provided in `CITATION.cff`.
+The code is distributed under the MIT License. Third-party data are governed by their original terms; see [DATA_NOTICE.md](DATA_NOTICE.md) and the upstream AGL Elastic Marmousi attribution and license in `artifacts/independent_validation/`. Field seismic data are not redistributed. Citation information is in `CITATION.cff`.

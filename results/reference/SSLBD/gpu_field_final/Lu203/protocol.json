@@ -1,0 +1,39 @@
+{
+  "dataset": "Lu203",
+  "seed": 20260731,
+  "shape": [
+    501,
+    879
+  ],
+  "steps": 10000,
+  "device": "cuda",
+  "parameter_count": 2511120,
+  "initialization_seconds": 1.3519760999915889,
+  "training_seconds": 1616.353772499424,
+  "total_seconds": 1647.5364903000009,
+  "dt_nominal": 0.002,
+  "window": 256,
+  "hop": 128,
+  "lateral_tile_width": 192,
+  "lateral_hop": 128,
+  "window_starts": [
+    0,
+    128,
+    245
+  ],
+  "tile_starts": [
+    0,
+    128,
+    256,
+    384,
+    512,
+    640,
+    687
+  ],
+  "mode": "mean_output",
+  "init": "centered_output",
+  "learning_rate": 1e-05,
+  "threshold_horizon": 10000,
+  "phase_scope": "all normalized survey windows",
+  "field_truth_available": false
+}

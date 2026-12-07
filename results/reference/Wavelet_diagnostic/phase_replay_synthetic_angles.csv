@@ -1,0 +1,217 @@
+dataset,case,window,variant,fold,phase_deg
+Marmousi2-west,Ricker35_25dB,0,Phase0-replay,0,0
+Marmousi2-west,Ricker35_25dB,0,Phase0-replay,1,0
+Marmousi2-west,Ricker35_25dB,0,Phase-select-replay,0,-90
+Marmousi2-west,Ricker35_25dB,0,Phase-select-replay,1,-90
+Marmousi2-west,Ricker35_25dB,0,True-phase-replay (oracle),0,0
+Marmousi2-west,Ricker35_25dB,0,True-phase-replay (oracle),1,0
+Marmousi2-west,Ricker35_25dB,1,Phase0-replay,0,0
+Marmousi2-west,Ricker35_25dB,1,Phase0-replay,1,0
+Marmousi2-west,Ricker35_25dB,1,Phase-select-replay,0,0
+Marmousi2-west,Ricker35_25dB,1,Phase-select-replay,1,0
+Marmousi2-west,Ricker35_25dB,1,True-phase-replay (oracle),0,0
+Marmousi2-west,Ricker35_25dB,1,True-phase-replay (oracle),1,0
+Marmousi2-west,Ricker35_25dB,2,Phase0-replay,0,0
+Marmousi2-west,Ricker35_25dB,2,Phase0-replay,1,0
+Marmousi2-west,Ricker35_25dB,2,Phase-select-replay,0,0
+Marmousi2-west,Ricker35_25dB,2,Phase-select-replay,1,0
+Marmousi2-west,Ricker35_25dB,2,True-phase-replay (oracle),0,0
+Marmousi2-west,Ricker35_25dB,2,True-phase-replay (oracle),1,0
+Marmousi2-west,Ricker35_25dB,3,Phase0-replay,0,0
+Marmousi2-west,Ricker35_25dB,3,Phase0-replay,1,0
+Marmousi2-west,Ricker35_25dB,3,Phase-select-replay,0,0
+Marmousi2-west,Ricker35_25dB,3,Phase-select-replay,1,0
+Marmousi2-west,Ricker35_25dB,3,True-phase-replay (oracle),0,0
+Marmousi2-west,Ricker35_25dB,3,True-phase-replay (oracle),1,0
+Marmousi2-west,Ricker35_25dB,4,Phase0-replay,0,0
+Marmousi2-west,Ricker35_25dB,4,Phase0-replay,1,0
+Marmousi2-west,Ricker35_25dB,4,Phase-select-replay,0,-60
+Marmousi2-west,Ricker35_25dB,4,Phase-select-replay,1,-60
+Marmousi2-west,Ricker35_25dB,4,True-phase-replay (oracle),0,0
+Marmousi2-west,Ricker35_25dB,4,True-phase-replay (oracle),1,0
+Marmousi2-west,Ricker35_25dB,5,Phase0-replay,0,0
+Marmousi2-west,Ricker35_25dB,5,Phase0-replay,1,0
+Marmousi2-west,Ricker35_25dB,5,Phase-select-replay,0,0
+Marmousi2-west,Ricker35_25dB,5,Phase-select-replay,1,15
+Marmousi2-west,Ricker35_25dB,5,True-phase-replay (oracle),0,0
+Marmousi2-west,Ricker35_25dB,5,True-phase-replay (oracle),1,0
+Marmousi2-west,Phase30_25dB,0,Phase0-replay,0,0
+Marmousi2-west,Phase30_25dB,0,Phase0-replay,1,0
+Marmousi2-west,Phase30_25dB,0,Phase-select-replay,0,-90
+Marmousi2-west,Phase30_25dB,0,Phase-select-replay,1,-90
+Marmousi2-west,Phase30_25dB,0,True-phase-replay (oracle),0,30
+Marmousi2-west,Phase30_25dB,0,True-phase-replay (oracle),1,30
+Marmousi2-west,Phase30_25dB,1,Phase0-replay,0,0
+Marmousi2-west,Phase30_25dB,1,Phase0-replay,1,0
+Marmousi2-west,Phase30_25dB,1,Phase-select-replay,0,-60
+Marmousi2-west,Phase30_25dB,1,Phase-select-replay,1,-60
+Marmousi2-west,Phase30_25dB,1,True-phase-replay (oracle),0,30
+Marmousi2-west,Phase30_25dB,1,True-phase-replay (oracle),1,30
+Marmousi2-west,Phase30_25dB,2,Phase0-replay,0,0
+Marmousi2-west,Phase30_25dB,2,Phase0-replay,1,0
+Marmousi2-west,Phase30_25dB,2,Phase-select-replay,0,30
+Marmousi2-west,Phase30_25dB,2,Phase-select-replay,1,30
+Marmousi2-west,Phase30_25dB,2,True-phase-replay (oracle),0,30
+Marmousi2-west,Phase30_25dB,2,True-phase-replay (oracle),1,30
+Marmousi2-west,Phase30_25dB,3,Phase0-replay,0,0
+Marmousi2-west,Phase30_25dB,3,Phase0-replay,1,0
+Marmousi2-west,Phase30_25dB,3,Phase-select-replay,0,30
+Marmousi2-west,Phase30_25dB,3,Phase-select-replay,1,30
+Marmousi2-west,Phase30_25dB,3,True-phase-replay (oracle),0,30
+Marmousi2-west,Phase30_25dB,3,True-phase-replay (oracle),1,30
+Marmousi2-west,Phase30_25dB,4,Phase0-replay,0,0
+Marmousi2-west,Phase30_25dB,4,Phase0-replay,1,0
+Marmousi2-west,Phase30_25dB,4,Phase-select-replay,0,-30
+Marmousi2-west,Phase30_25dB,4,Phase-select-replay,1,-30
+Marmousi2-west,Phase30_25dB,4,True-phase-replay (oracle),0,30
+Marmousi2-west,Phase30_25dB,4,True-phase-replay (oracle),1,30
+Marmousi2-west,Phase30_25dB,5,Phase0-replay,0,0
+Marmousi2-west,Phase30_25dB,5,Phase0-replay,1,0
+Marmousi2-west,Phase30_25dB,5,Phase-select-replay,0,30
+Marmousi2-west,Phase30_25dB,5,Phase-select-replay,1,30
+Marmousi2-west,Phase30_25dB,5,True-phase-replay (oracle),0,30
+Marmousi2-west,Phase30_25dB,5,True-phase-replay (oracle),1,30
+Marmousi2-west,Phase60_25dB,0,Phase0-replay,0,0
+Marmousi2-west,Phase60_25dB,0,Phase0-replay,1,0
+Marmousi2-west,Phase60_25dB,0,Phase-select-replay,0,-90
+Marmousi2-west,Phase60_25dB,0,Phase-select-replay,1,-90
+Marmousi2-west,Phase60_25dB,0,True-phase-replay (oracle),0,60
+Marmousi2-west,Phase60_25dB,0,True-phase-replay (oracle),1,60
+Marmousi2-west,Phase60_25dB,1,Phase0-replay,0,0
+Marmousi2-west,Phase60_25dB,1,Phase0-replay,1,0
+Marmousi2-west,Phase60_25dB,1,Phase-select-replay,0,-30
+Marmousi2-west,Phase60_25dB,1,Phase-select-replay,1,-30
+Marmousi2-west,Phase60_25dB,1,True-phase-replay (oracle),0,60
+Marmousi2-west,Phase60_25dB,1,True-phase-replay (oracle),1,60
+Marmousi2-west,Phase60_25dB,2,Phase0-replay,0,0
+Marmousi2-west,Phase60_25dB,2,Phase0-replay,1,0
+Marmousi2-west,Phase60_25dB,2,Phase-select-replay,0,30
+Marmousi2-west,Phase60_25dB,2,Phase-select-replay,1,30
+Marmousi2-west,Phase60_25dB,2,True-phase-replay (oracle),0,60
+Marmousi2-west,Phase60_25dB,2,True-phase-replay (oracle),1,60
+Marmousi2-west,Phase60_25dB,3,Phase0-replay,0,0
+Marmousi2-west,Phase60_25dB,3,Phase0-replay,1,0
+Marmousi2-west,Phase60_25dB,3,Phase-select-replay,0,60
+Marmousi2-west,Phase60_25dB,3,Phase-select-replay,1,60
+Marmousi2-west,Phase60_25dB,3,True-phase-replay (oracle),0,60
+Marmousi2-west,Phase60_25dB,3,True-phase-replay (oracle),1,60
+Marmousi2-west,Phase60_25dB,4,Phase0-replay,0,0
+Marmousi2-west,Phase60_25dB,4,Phase0-replay,1,0
+Marmousi2-west,Phase60_25dB,4,Phase-select-replay,0,0
+Marmousi2-west,Phase60_25dB,4,Phase-select-replay,1,0
+Marmousi2-west,Phase60_25dB,4,True-phase-replay (oracle),0,60
+Marmousi2-west,Phase60_25dB,4,True-phase-replay (oracle),1,60
+Marmousi2-west,Phase60_25dB,5,Phase0-replay,0,0
+Marmousi2-west,Phase60_25dB,5,Phase0-replay,1,0
+Marmousi2-west,Phase60_25dB,5,Phase-select-replay,0,-30
+Marmousi2-west,Phase60_25dB,5,Phase-select-replay,1,-30
+Marmousi2-west,Phase60_25dB,5,True-phase-replay (oracle),0,60
+Marmousi2-west,Phase60_25dB,5,True-phase-replay (oracle),1,60
+Marmousi2-east,Ricker35_25dB,0,Phase0-replay,0,0
+Marmousi2-east,Ricker35_25dB,0,Phase0-replay,1,0
+Marmousi2-east,Ricker35_25dB,0,Phase-select-replay,0,-90
+Marmousi2-east,Ricker35_25dB,0,Phase-select-replay,1,-90
+Marmousi2-east,Ricker35_25dB,0,True-phase-replay (oracle),0,0
+Marmousi2-east,Ricker35_25dB,0,True-phase-replay (oracle),1,0
+Marmousi2-east,Ricker35_25dB,1,Phase0-replay,0,0
+Marmousi2-east,Ricker35_25dB,1,Phase0-replay,1,0
+Marmousi2-east,Ricker35_25dB,1,Phase-select-replay,0,60
+Marmousi2-east,Ricker35_25dB,1,Phase-select-replay,1,60
+Marmousi2-east,Ricker35_25dB,1,True-phase-replay (oracle),0,0
+Marmousi2-east,Ricker35_25dB,1,True-phase-replay (oracle),1,0
+Marmousi2-east,Ricker35_25dB,2,Phase0-replay,0,0
+Marmousi2-east,Ricker35_25dB,2,Phase0-replay,1,0
+Marmousi2-east,Ricker35_25dB,2,Phase-select-replay,0,0
+Marmousi2-east,Ricker35_25dB,2,Phase-select-replay,1,0
+Marmousi2-east,Ricker35_25dB,2,True-phase-replay (oracle),0,0
+Marmousi2-east,Ricker35_25dB,2,True-phase-replay (oracle),1,0
+Marmousi2-east,Ricker35_25dB,3,Phase0-replay,0,0
+Marmousi2-east,Ricker35_25dB,3,Phase0-replay,1,0
+Marmousi2-east,Ricker35_25dB,3,Phase-select-replay,0,-60
+Marmousi2-east,Ricker35_25dB,3,Phase-select-replay,1,-60
+Marmousi2-east,Ricker35_25dB,3,True-phase-replay (oracle),0,0
+Marmousi2-east,Ricker35_25dB,3,True-phase-replay (oracle),1,0
+Marmousi2-east,Ricker35_25dB,4,Phase0-replay,0,0
+Marmousi2-east,Ricker35_25dB,4,Phase0-replay,1,0
+Marmousi2-east,Ricker35_25dB,4,Phase-select-replay,0,0
+Marmousi2-east,Ricker35_25dB,4,Phase-select-replay,1,-30
+Marmousi2-east,Ricker35_25dB,4,True-phase-replay (oracle),0,0
+Marmousi2-east,Ricker35_25dB,4,True-phase-replay (oracle),1,0
+Marmousi2-east,Ricker35_25dB,5,Phase0-replay,0,0
+Marmousi2-east,Ricker35_25dB,5,Phase0-replay,1,0
+Marmousi2-east,Ricker35_25dB,5,Phase-select-replay,0,30
+Marmousi2-east,Ricker35_25dB,5,Phase-select-replay,1,0
+Marmousi2-east,Ricker35_25dB,5,True-phase-replay (oracle),0,0
+Marmousi2-east,Ricker35_25dB,5,True-phase-replay (oracle),1,0
+Marmousi2-east,Phase30_25dB,0,Phase0-replay,0,0
+Marmousi2-east,Phase30_25dB,0,Phase0-replay,1,0
+Marmousi2-east,Phase30_25dB,0,Phase-select-replay,0,-90
+Marmousi2-east,Phase30_25dB,0,Phase-select-replay,1,-90
+Marmousi2-east,Phase30_25dB,0,True-phase-replay (oracle),0,30
+Marmousi2-east,Phase30_25dB,0,True-phase-replay (oracle),1,30
+Marmousi2-east,Phase30_25dB,1,Phase0-replay,0,0
+Marmousi2-east,Phase30_25dB,1,Phase0-replay,1,0
+Marmousi2-east,Phase30_25dB,1,Phase-select-replay,0,-60
+Marmousi2-east,Phase30_25dB,1,Phase-select-replay,1,-60
+Marmousi2-east,Phase30_25dB,1,True-phase-replay (oracle),0,30
+Marmousi2-east,Phase30_25dB,1,True-phase-replay (oracle),1,30
+Marmousi2-east,Phase30_25dB,2,Phase0-replay,0,0
+Marmousi2-east,Phase30_25dB,2,Phase0-replay,1,0
+Marmousi2-east,Phase30_25dB,2,Phase-select-replay,0,30
+Marmousi2-east,Phase30_25dB,2,Phase-select-replay,1,30
+Marmousi2-east,Phase30_25dB,2,True-phase-replay (oracle),0,30
+Marmousi2-east,Phase30_25dB,2,True-phase-replay (oracle),1,30
+Marmousi2-east,Phase30_25dB,3,Phase0-replay,0,0
+Marmousi2-east,Phase30_25dB,3,Phase0-replay,1,0
+Marmousi2-east,Phase30_25dB,3,Phase-select-replay,0,-30
+Marmousi2-east,Phase30_25dB,3,Phase-select-replay,1,-30
+Marmousi2-east,Phase30_25dB,3,True-phase-replay (oracle),0,30
+Marmousi2-east,Phase30_25dB,3,True-phase-replay (oracle),1,30
+Marmousi2-east,Phase30_25dB,4,Phase0-replay,0,0
+Marmousi2-east,Phase30_25dB,4,Phase0-replay,1,0
+Marmousi2-east,Phase30_25dB,4,Phase-select-replay,0,0
+Marmousi2-east,Phase30_25dB,4,Phase-select-replay,1,-30
+Marmousi2-east,Phase30_25dB,4,True-phase-replay (oracle),0,30
+Marmousi2-east,Phase30_25dB,4,True-phase-replay (oracle),1,30
+Marmousi2-east,Phase30_25dB,5,Phase0-replay,0,0
+Marmousi2-east,Phase30_25dB,5,Phase0-replay,1,0
+Marmousi2-east,Phase30_25dB,5,Phase-select-replay,0,30
+Marmousi2-east,Phase30_25dB,5,Phase-select-replay,1,30
+Marmousi2-east,Phase30_25dB,5,True-phase-replay (oracle),0,30
+Marmousi2-east,Phase30_25dB,5,True-phase-replay (oracle),1,30
+Marmousi2-east,Phase60_25dB,0,Phase0-replay,0,0
+Marmousi2-east,Phase60_25dB,0,Phase0-replay,1,0
+Marmousi2-east,Phase60_25dB,0,Phase-select-replay,0,-90
+Marmousi2-east,Phase60_25dB,0,Phase-select-replay,1,-90
+Marmousi2-east,Phase60_25dB,0,True-phase-replay (oracle),0,60
+Marmousi2-east,Phase60_25dB,0,True-phase-replay (oracle),1,60
+Marmousi2-east,Phase60_25dB,1,Phase0-replay,0,0
+Marmousi2-east,Phase60_25dB,1,Phase0-replay,1,0
+Marmousi2-east,Phase60_25dB,1,Phase-select-replay,0,-30
+Marmousi2-east,Phase60_25dB,1,Phase-select-replay,1,-30
+Marmousi2-east,Phase60_25dB,1,True-phase-replay (oracle),0,60
+Marmousi2-east,Phase60_25dB,1,True-phase-replay (oracle),1,60
+Marmousi2-east,Phase60_25dB,2,Phase0-replay,0,0
+Marmousi2-east,Phase60_25dB,2,Phase0-replay,1,0
+Marmousi2-east,Phase60_25dB,2,Phase-select-replay,0,30
+Marmousi2-east,Phase60_25dB,2,Phase-select-replay,1,30
+Marmousi2-east,Phase60_25dB,2,True-phase-replay (oracle),0,60
+Marmousi2-east,Phase60_25dB,2,True-phase-replay (oracle),1,60
+Marmousi2-east,Phase60_25dB,3,Phase0-replay,0,0
+Marmousi2-east,Phase60_25dB,3,Phase0-replay,1,0
+Marmousi2-east,Phase60_25dB,3,Phase-select-replay,0,0
+Marmousi2-east,Phase60_25dB,3,Phase-select-replay,1,0
+Marmousi2-east,Phase60_25dB,3,True-phase-replay (oracle),0,60
+Marmousi2-east,Phase60_25dB,3,True-phase-replay (oracle),1,60
+Marmousi2-east,Phase60_25dB,4,Phase0-replay,0,0
+Marmousi2-east,Phase60_25dB,4,Phase0-replay,1,0
+Marmousi2-east,Phase60_25dB,4,Phase-select-replay,0,-30
+Marmousi2-east,Phase60_25dB,4,Phase-select-replay,1,0
+Marmousi2-east,Phase60_25dB,4,True-phase-replay (oracle),0,60
+Marmousi2-east,Phase60_25dB,4,True-phase-replay (oracle),1,60
+Marmousi2-east,Phase60_25dB,5,Phase0-replay,0,0
+Marmousi2-east,Phase60_25dB,5,Phase0-replay,1,0
+Marmousi2-east,Phase60_25dB,5,Phase-select-replay,0,-30
+Marmousi2-east,Phase60_25dB,5,Phase-select-replay,1,30
+Marmousi2-east,Phase60_25dB,5,True-phase-replay (oracle),0,60
+Marmousi2-east,Phase60_25dB,5,True-phase-replay (oracle),1,60

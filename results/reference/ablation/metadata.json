@@ -1,0 +1,15 @@
+{
+  "seeds": [
+    20260731,
+    20260732,
+    20260733
+  ],
+  "true_wavelet_peak_frequency_hz": 35.0,
+  "initial_peak_frequency_hz": 40.0,
+  "variants": {
+    "fixed_wavelet": "The nine learned proximal stages are retained, while the wavelet frequency is fixed at its 40-Hz initialization.",
+    "sequential": "Reflectivity is first recovered by all nine proximal stages using the fixed initial wavelet; a single terminal GN wavelet update is then applied without feeding the updated wavelet back to reflectivity.",
+    "fixed_params": "Blockwise joint reflectivity-wavelet updates are retained, but a=0.99, eta=0.5, and lambda=0.01...0.001 are preset rather than learned.",
+    "full": "The complete nine-block method with learned stagewise scalars and blockwise wavelet-reflectivity feedback."
+  }
+}
