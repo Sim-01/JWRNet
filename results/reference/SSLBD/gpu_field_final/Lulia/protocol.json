@@ -1,0 +1,37 @@
+{
+  "dataset": "Lulia",
+  "seed": 20260731,
+  "shape": [
+    400,
+    592
+  ],
+  "steps": 10000,
+  "device": "cuda",
+  "parameter_count": 2511120,
+  "initialization_seconds": 1.00139209999179,
+  "training_seconds": 1572.3610393995186,
+  "total_seconds": 1594.683714599989,
+  "dt_nominal": 0.002,
+  "window": 256,
+  "hop": 128,
+  "lateral_tile_width": 192,
+  "lateral_hop": 128,
+  "window_starts": [
+    0,
+    128,
+    144
+  ],
+  "tile_starts": [
+    0,
+    128,
+    256,
+    384,
+    400
+  ],
+  "mode": "mean_output",
+  "init": "centered_output",
+  "learning_rate": 1e-05,
+  "threshold_horizon": 10000,
+  "phase_scope": "all normalized survey windows",
+  "field_truth_available": false
+}

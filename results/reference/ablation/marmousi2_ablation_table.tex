@@ -1,0 +1,17 @@
+\begin{table}
+\centering
+\caption{Ablation study on Marmousi2. Values are averages over three independent 25-dB noise realizations.}
+\label{tab:marmousi2_ablation}
+\small
+\resizebox{0.98\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Variant & $R$-NRMSE $\downarrow$ & Corr. $\uparrow$ & F1 $\uparrow$ & SSIM $\uparrow$ & Noise-free seismic NRMSE $\downarrow$ & $W$-NRMSE $\downarrow$ \\
+\midrule
+Fixed wavelet & 0.8578 & 0.5142 & \textbf{0.3862} & 0.8143 & 0.0942 & 0.2015 \\
+Sequential terminal update & 0.8578 & 0.5142 & \textbf{0.3862} & 0.8143 & 0.0935 & 0.1944 \\
+Joint update with fixed stage parameters & 0.8573 & 0.5151 & 0.3821 & 0.8131 & 0.1012 & \textbf{0.0641} \\
+Full JWRNet & \textbf{0.8552} & \textbf{0.5185} & 0.3838 & \textbf{0.8148} & \textbf{0.0934} & 0.0822 \\
+\bottomrule
+\end{tabular}}
+\end{table}

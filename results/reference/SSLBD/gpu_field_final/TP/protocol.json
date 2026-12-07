@@ -1,0 +1,33 @@
+{
+  "dataset": "TP",
+  "seed": 20260731,
+  "shape": [
+    240,
+    352
+  ],
+  "steps": 10000,
+  "device": "cuda",
+  "parameter_count": 2511120,
+  "initialization_seconds": 0.2518225999956485,
+  "training_seconds": 1473.704332399313,
+  "total_seconds": 1481.0710808000003,
+  "dt_nominal": 0.002,
+  "window": 256,
+  "hop": 128,
+  "lateral_tile_width": 192,
+  "lateral_hop": 128,
+  "window_starts": [
+    0
+  ],
+  "tile_starts": [
+    0,
+    128,
+    160
+  ],
+  "mode": "mean_output",
+  "init": "centered_output",
+  "learning_rate": 1e-05,
+  "threshold_horizon": 10000,
+  "phase_scope": "all normalized survey windows",
+  "field_truth_available": false
+}

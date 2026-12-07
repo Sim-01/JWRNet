@@ -1,0 +1,24 @@
+{
+  "seed": 20260731,
+  "scope_shape": [
+    6,
+    256,
+    192
+  ],
+  "mode": "mean_output",
+  "init": "centered_output",
+  "steps": 10000,
+  "threshold_horizon": 10000,
+  "learning_rate": 1e-05,
+  "parameter_count": 2511120,
+  "device": "cuda",
+  "initialization_seconds": 0.5972121999948286,
+  "training_seconds": 1441.525839600974,
+  "total_seconds": 1467.794074999998,
+  "phase_scope": "all observed windows",
+  "optimizer": "Adam",
+  "schedule": "one depth block per update, cyclic",
+  "dt": 0.002,
+  "snr": 25,
+  "true_hz": 35
+}

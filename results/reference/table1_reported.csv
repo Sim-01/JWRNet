@@ -1,0 +1,9 @@
+scenario,method,reflectivity_nrmse,corr,f1,wavelet_nrmse,freq_rmse,provenance
+Stationary,LISTA,0.8835,0.4687,0.2481,0.5153,15.00,reported
+Stationary,ISTA,0.8723,0.4888,0.2599,0.5153,15.00,reported
+Stationary,Joint-ISTA-GN,0.8535,0.5211,0.2619,0.1024,2.55,reported
+Stationary,JWRNet,0.8515,0.5243,0.2584,0.1175,2.87,archived three-run mean
+Time-varying,LISTA,0.9460,0.3249,0.2569,0.7056,18.99,reported
+Time-varying,ISTA,0.9092,0.4163,0.2515,0.7056,18.99,reported
+Time-varying,Joint-ISTA-GN,0.8790,0.4767,0.2652,0.2658,4.23,reported
+Time-varying,JWRNet,0.8780,0.4787,0.2660,0.2784,4.46,archived three-run mean
