@@ -42,6 +42,10 @@ def support_recovery_f1(
     For each trace, the number of selected estimated events equals the number
     of target events exceeding ``truth_threshold``. Matching uses a +/- one
     sample tolerance by default.
+
+    The original top-k definition is retained. When magnitudes tie at the
+    cutoff (typically exact zeros), argpartition does not guarantee the
+    same indices on every NumPy version. See REPRODUCIBILITY.md.
     """
     estimate = np.asarray(estimate)
     target = np.asarray(target)
