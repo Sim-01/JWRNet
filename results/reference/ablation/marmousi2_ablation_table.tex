@@ -1,17 +1,18 @@
 \begin{table}
 \centering
-\caption{Ablation study on Marmousi2. Values are averages over three independent 25-dB noise realizations.}
+\caption{\textcolor{blue}{Marmousi2 ablation. Values are mean $\pm$ sample SD over the same five paired 25-dB noise realizations. Learned variants use the +1500 checkpoints. Bold marks the best rounded mean.}}
 \label{tab:marmousi2_ablation}
 \small
+\setlength{\tabcolsep}{3pt}
 \resizebox{0.98\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
-Variant & $R$-NRMSE $\downarrow$ & Corr. $\uparrow$ & F1 $\uparrow$ & SSIM $\uparrow$ & Noise-free seismic NRMSE $\downarrow$ & $W$-NRMSE $\downarrow$ \\
+\textcolor{blue}{Variant} & \textcolor{blue}{$R$-NRMSE} & \textcolor{blue}{Corr.} & \textcolor{blue}{F1} & \textcolor{blue}{SSIM} & \textcolor{blue}{\makecell{Noise-free seismic\\NRMSE}} & \textcolor{blue}{$W$-NRMSE} \\
 \midrule
-Fixed wavelet & 0.8578 & 0.5142 & \textbf{0.3862} & 0.8143 & 0.0942 & 0.2015 \\
-Sequential terminal update & 0.8578 & 0.5142 & \textbf{0.3862} & 0.8143 & 0.0935 & 0.1944 \\
-Joint update with fixed stage parameters & 0.8573 & 0.5151 & 0.3821 & 0.8131 & 0.1012 & \textbf{0.0641} \\
-Full JWRNet & \textbf{0.8552} & \textbf{0.5185} & 0.3838 & \textbf{0.8148} & \textbf{0.0934} & 0.0822 \\
+\textcolor{blue}{Fixed wavelet} & \textcolor{blue}{0.84935\,$\pm$\,0.00002} & \textcolor{blue}{0.52804\,$\pm$\,0.00003} & \textcolor{blue}{0.39047\,$\pm$\,0.00032} & \textcolor{blue}{0.82055\,$\pm$\,0.00003} & \textcolor{blue}{0.08078\,$\pm$\,0.00007} & \textcolor{blue}{0.20148\,$\pm$\,0.00000} \\
+\textcolor{blue}{Sequential terminal update} & \textcolor{blue}{0.84935\,$\pm$\,0.00002} & \textcolor{blue}{0.52804\,$\pm$\,0.00003} & \textcolor{blue}{0.39047\,$\pm$\,0.00032} & \textcolor{blue}{0.82055\,$\pm$\,0.00003} & \textcolor{blue}{0.08021\,$\pm$\,0.00007} & \textcolor{blue}{0.19444\,$\pm$\,0.00002} \\
+\textcolor{blue}{Joint-ISTA-GN} & \textcolor{blue}{0.85727\,$\pm$\,0.00002} & \textcolor{blue}{0.51507\,$\pm$\,0.00003} & \textcolor{blue}{0.38233\,$\pm$\,0.00059} & \textcolor{blue}{0.81311\,$\pm$\,0.00002} & \textcolor{blue}{0.10117\,$\pm$\,0.00007} & \textcolor{blue}{\textbf{0.06398}\,$\pm$\,0.00022} \\
+\textcolor{blue}{JWRNet} & \textcolor{blue}{\textbf{0.84503}\,$\pm$\,0.00002} & \textcolor{blue}{\textbf{0.53493}\,$\pm$\,0.00003} & \textcolor{blue}{\textbf{0.39469}\,$\pm$\,0.00038} & \textcolor{blue}{\textbf{0.82169}\,$\pm$\,0.00003} & \textcolor{blue}{\textbf{0.07993}\,$\pm$\,0.00008} & \textcolor{blue}{0.08159\,$\pm$\,0.00032} \\
 \bottomrule
 \end{tabular}}
 \end{table}

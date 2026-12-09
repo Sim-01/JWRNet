@@ -7,26 +7,32 @@ The supplied results are separated into reported reference values
 Running a reproduction script writes new files under `outputs/` rather than
 modifying these references.
 
-- **Table 1.** The six controlled checkpoints were regenerated using the
-  original documented settings: seeds 1701–1703, one mode per experiment,
-  alternating trace training/validation, Adam (0.003), up to 80 epochs, gradient
-  clipping at 5 and validation-based stopping. The original released
-  stationary seed-1703 weights are retained separately. The regenerated seed-1703
-  parameters agree with that checkpoint to within 9e-6. The regenerated
-  stationary and endpoint mean metrics round to the original Table 1 JWRNet
-  values. The original ISTA baseline generated its observations in double
-  precision, while the learned and joint-stage methods use the archived
-  single-precision controlled benchmark. Table 1 replay outputs explicitly
-  retain the extra frozen-stationary sensitivity row.
-- **Tables 2 and 4.** The original revised mean results are backed by per-seed
-  CSVs and selected checkpoints. The CPU replay agrees with both reference
-  mean CSVs, including all columns. Window order, test partition and gain
-  alignment match the manuscript.
+- **Table 1.** Six controlled fits (two wavelet modes × three noise seeds)
+  use disjoint training, validation and test traces, with a 32/16/16 split.
+  `results/reference/Controlled_holdout/` records source indices, initial
+  frequencies by split, optimizer/validation history and test results. Only
+  the test partition is scored. Initial frequencies are selected independently
+  within each partition. The 30-Hz stress experiment (Fig. 2) also uses test
+  traces only. `controlled_reproduced/` and the old top-level Table 1
+  reference CSV are historical and are not inputs to this replay.
+- **Tables 2 and 4.** All five Marmousi2 realizations are recomputed from
+  the supplied checkpoints. CSV names with `_five_` mark the current
+  per-run and mean/sample-SD reference tables. The validation-only 40-Hz
+  setting and the per-realization differences are checked separately.
+  Figure 3 uses seed 20260731 for the section panels and the original three
+  seeds for the 25-Hz stress panels. Its common trace amplitude range is
+  ±0.35; the displayed trace errors are unchanged.
 - **Table 3.** The 10,000-update SSL-BD training history, paired synthetic
   predictions and inference checkpoint are included. The inference checkpoint
   contains the original two network state dictionaries, excluding the training
   optimizer state. The default replay scores the archived arrays and evaluates
   the checkpoint on CPU. Small CPU/GPU numerical differences are expected.
+- **Table S4(d).** Seven wavelets are crossed with four noise levels
+  (15, 20, 25 and 30 dB) on five held-out synthetic sections. Within each
+  section/wavelet pair the noise draw is held fixed and rescaled to the
+  target SNR. The 25-dB subset is checked against the earlier supplemental
+  study. Standard deviations here are across sections, not independently
+  trained models.
 
 ## Legacy F1 and tied amplitudes
 
@@ -44,7 +50,7 @@ archived prediction in the CPU environment gives F1 = 0.3825507, while the
 original GPU history reports 0.3889854. The corresponding CPU checkpoint
 replay gives 0.3825908. The other four Table 3 metrics from the archived
 arrays agree with the original log within the numerical tolerance.
-The Table 1 ISTA F1 for the time-varying case also differs slightly
+The old all-trace Table 1 ISTA F1 for the time-varying case also differs slightly
 (0.2505768 in this replay, 0.2515 reported); zero-amplitude ties apply to
 this sparse solution as well. These discrepancies are recorded in the
 comparison CSVs, not silently replaced by the historical values.
@@ -55,7 +61,9 @@ The CPU environment below fixes the version used for the replay.
 
 - Core input convention: samples by traces, nominal 2-ms model grid.
 - Controlled: 64 traces selected at original indices 3, 7, ..., 255;
-  256 samples, 25-dB noise. Endpoint truth:
+  256 samples, 25-dB noise. On these 64 selected traces (zero-based indices),
+  even indices train the model, indices 1, 5, ..., 61 select checkpoints,
+  and indices 3, 7, ..., 63 form the test set. Endpoint truth:
   `50 - 30*u + 5*sin(2*pi*u)`, with noise seed offset by 1000.
 - Marmousi2: 1536 samples × 512 traces; six 256-sample blocks.
   Training, validation and test traces are 0–255, 256–319 and 320–511.
