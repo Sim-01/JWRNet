@@ -2,7 +2,11 @@
 
 **Physics-Informed Self-Supervised Joint Wavelet–Reflectivity Learning for Sparse Spike Deconvolution**
 
-JWRNet estimates sparse reflectivity and a parametric seismic wavelet from observed seismic data. Each reconstruction block consists of a proximal reflectivity update and a damped Gauss–Newton frequency update. The original network uses nine blocks and 27 learned stage scalars. This repository includes the revised experiments, data subsets and checkpoints associated with the manuscript.
+JWRNet estimates sparse reflectivity and a parametric seismic wavelet from observed seismic data. Each reconstruction block consists of a proximal reflectivity update and a damped Gauss–Newton frequency update. The original network uses nine blocks and 27 learned stage scalars.
+
+The root-level commands below follow the E31 experiment revision. Older
+benchmarks and the manuscript files already under `paper/` are retained for
+reference; they are not the current submission draft.
 
 ## Installation
 
@@ -26,21 +30,29 @@ Run these commands from the repository root:
 
 | Manuscript section | Command | Output directory |
 |---|---|---|
-| Table 1: controlled stationary and time-varying tests | `python reproduce_table1.py` | `outputs/table1/` |
-| Table 2: Marmousi2 comparison | `python reproduce_table2.py` | `outputs/marmousi2/` |
+| Table 1 and Fig. 2: controlled, disjoint 32/16/16 trace split | `python reproduce_table1.py` | `outputs/table1/` |
+| Table 2 and Fig. 3: five paired Marmousi2 realizations | `python reproduce_table2.py` | `outputs/marmousi2/` |
 | Table 3: paired SSL-BD comparison | `python reproduce_table3.py` | `outputs/table3/` |
-| Table 4: coupling and stage-parameter ablation | `python reproduce_ablation.py` | `outputs/marmousi2/` |
+| Table 4: coupling and stage-parameter ablation, five realizations | `python reproduce_ablation.py` | `outputs/marmousi2/` |
+| Table S4(d): seven wavelets at 15, 20, 25 and 30 dB | `python reproduce_wavelet_snr.py` | `outputs/wavelet_snr/` |
 | Processing workflow (no field data needed) | `python reproduce_processing_demo.py` | `outputs/processing_demo/` |
 
 The original submission's tables were renumbered after adding the SSL-BD comparison. The ablation now appears in Table 4 and is evaluated together with Table 2; running both commands is optional.
 
-For Table 1, the six mode-specific checkpoints in `checkpoints/controlled_reproduced/` were regenerated using the documented alternating-trace training protocol, since the initial release contained only the stationary seed-1703 checkpoint. Their mean JWRNet metrics agree with the reported values at the manuscript precision. To repeat training instead of loading them:
+For Table 1, the six mode-specific checkpoints in `checkpoints/controlled_holdout/` were fitted on 32 traces, selected using 16 validation traces, and scored only on the 16 test traces. Stationary and time-varying experiments use seeds 1701–1703. The command checks the trace split and the per-seed, mean and stress-test results against the reference CSVs. To repeat training instead of loading the supplied checkpoints:
 
 ```bash
-python reproduce_table1.py --retrain --epochs 80 --out outputs/table1_retrained
+python reproduce_table1.py --retrain --out outputs/table1_retrained
 ```
 
-For Table 2, the evaluation uses seeds 20260731–20260733 and the fixed +1500 JWRNet checkpoints and extended validation-selected LISTA checkpoints in `artifacts/`. The script generates Table 2, the ablation, and the Marmousi2 example figure, and checks the numerical results against the reference CSVs.
+For Tables 2 and 4, the evaluator runs all five seeds (20260731–20260735)
+from the supplied +1500 JWRNet and validation-selected extended LISTA
+checkpoints. It reports means and sample standard deviations and checks
+per-seed, summary, paired-difference and validation-frequency CSVs against
+their references. Figure 3 retains the first realization for its section
+panels and three realizations for the separate 25-Hz stress test. The three
+trace plots share the same amplitude range and sample ticks. Display limits
+do not change the tabulated metrics.
 
 For Table 3, the script evaluates the released SSL-BD checkpoint on CPU and independently rescores its saved GPU outputs. It also evaluates JWRNet using the same seed and observations. The SSL-BD implementation is an independent reproduction of Yin et al. (2024), not the authors' implementation. A difference in the legacy top-k F1 for tied zero amplitudes is documented in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). To repeat the 10,000-update SSL-BD training:
 
@@ -79,7 +91,12 @@ python experiments/revision/sparsity_replay.py
 python experiments/revision/initialization_diagnostic.py
 ```
 
-The first two commands cover the five held-out sections and four frequency/noise conditions. The following three cover the wavelet mismatch, phase and threshold diagnostics. The last reproduces the frequency-bank and endpoint sensitivity (Table S5, Fig. S8). They use supplied data and frozen checkpoints. On a CPU, the full wavelet and independent-validation sweeps can take several minutes.
+The first two commands cover the five held-out sections and four frequency/noise conditions. The following three cover the earlier wavelet mismatch, phase and threshold diagnostics. The last reproduces the frequency-bank and endpoint sensitivity (Table S5, Fig. S8). For the full wavelet/SNR sweep, use `python reproduce_wavelet_snr.py`: it evaluates all 140 section-level cases from the frozen checkpoint and checks the 35 cases at 25 dB against the earlier diagnostics. The full sweeps can take several minutes on CPU.
+
+The [architecture diagnostics](results/reference/computational_diagnostics/JWRNet_R2m6_architecture_ablation.zip)
+and [runtime benchmark](results/reference/computational_diagnostics/JWRNet_R2m7_runtime_benchmark.zip)
+include the scripts, protocols and reference records for Tables S6–S7.
+The runtime benchmark requires separately obtained field inputs for a new measurement.
 
 The archived training and transfer curves (Fig. S3) can be redrawn without retraining:
 
@@ -98,6 +115,12 @@ python experiments/revision/long_marmousi_training.py --seed 20260731 --epochs 1
 ```
 
 Repeat with seeds 20260732 and 20260733. The experiment starts from the original Marmousi2 checkpoint and restarts Adam, as the initial optimizer state is not available. Extended LISTA checkpoints can be trained with `python experiments/revision/extend_lista_fair.py --freq 35 --epochs 200` (frequencies 30, 35, 40, 50, 55, 60 Hz). New outputs are separate from the supplied checkpoints.
+
+The two added Marmousi2 runs can be regenerated with
+`python experiments/revision/train_marmousi2_seed.py 20260734` and the same command
+with seed `20260735`. This trains the initial checkpoint and then continues it
+for 1500 updates with a fresh optimizer. Outputs go to `outputs/marmousi_training/`
+and do not replace the supplied checkpoints.
 
 ## Repository contents
 

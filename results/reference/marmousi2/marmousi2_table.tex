@@ -1,19 +1,23 @@
 \begin{table}
 \centering
-\caption{Quantitative results on the Marmousi2 benchmark. The reported values are averages over three independent 25-dB noise realizations. Lower values are better for NRMSE and frequency error; higher values are better for correlation, F1, and SSIM.}
+\caption{\textcolor{blue}{Marmousi2 benchmark. Values are mean $\pm$ sample SD across five independent 25-dB noise realizations, paired across methods. Bold marks the best rounded mean, not statistical significance.}}
 \label{tab:marmousi2_quantitative}
 \small
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
+\resizebox{0.98\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
-Method & $R$-NRMSE & Corr. & F1 & SSIM & \makecell{Noise-free seismic\\NRMSE} & $W$-NRMSE & \makecell{$|\Delta f|$\\(Hz)} \\
+\textcolor{blue}{Method} & \textcolor{blue}{$R$-NRMSE} & \textcolor{blue}{Corr.} & \textcolor{blue}{F1} & \textcolor{blue}{SSIM} & \textcolor{blue}{\makecell{Noise-free seismic\\NRMSE}} & \textcolor{blue}{$W$-NRMSE} & \textcolor{blue}{\makecell{$|\Delta f|$\\(Hz)}} \\
 \midrule
-ISTA (9 iterations) & 0.8630 & 0.5053 & 0.3772 & 0.8078 & 0.1271 & \textbf{0.0000} & \textbf{0.00}$^{\dagger}$ \\
-LISTA-Tuned & 0.8651 & 0.5019 & \textbf{0.4153} & 0.7431 & 0.1157 & \textbf{0.0000} & \textbf{0.00}$^{\dagger}$ \\
-JWRNet & \textbf{0.8552} & \textbf{0.5185} & 0.3838 & \textbf{0.8148} & \textbf{0.0934} & 0.0822 & 2.94 \\
+\textcolor{blue}{ISTA (35 Hz)$^{\dagger}$} & \textcolor{blue}{0.86304\,$\pm$\,0.00002} & \textcolor{blue}{0.50533\,$\pm$\,0.00003} & \textcolor{blue}{0.37703\,$\pm$\,0.00036} & \textcolor{blue}{0.80778\,$\pm$\,0.00002} & \textcolor{blue}{0.12714\,$\pm$\,0.00007} & \textcolor{blue}{\textbf{0.00000}\,$\pm$\,0.00000} & \textcolor{blue}{\textbf{0.000}\,$\pm$\,0.000} \\
+\textcolor{blue}{LISTA-Tuned (35 Hz)$^{\dagger}$} & \textcolor{blue}{0.84608\,$\pm$\,0.00022} & \textcolor{blue}{0.53344\,$\pm$\,0.00036} & \textcolor{blue}{\textbf{0.42313}\,$\pm$\,0.00104} & \textcolor{blue}{0.77118\,$\pm$\,0.00008} & \textcolor{blue}{0.08608\,$\pm$\,0.00005} & \textcolor{blue}{\textbf{0.00000}\,$\pm$\,0.00000} & \textcolor{blue}{\textbf{0.000}\,$\pm$\,0.000} \\
+\textcolor{blue}{ISTA (40 Hz)} & \textcolor{blue}{0.86070\,$\pm$\,0.00002} & \textcolor{blue}{0.50931\,$\pm$\,0.00004} & \textcolor{blue}{0.38341\,$\pm$\,0.00085} & \textcolor{blue}{0.81237\,$\pm$\,0.00002} & \textcolor{blue}{0.10838\,$\pm$\,0.00005} & \textcolor{blue}{0.20748\,$\pm$\,0.00000} & \textcolor{blue}{5.000\,$\pm$\,0.000} \\
+\textcolor{blue}{LISTA (40 Hz)} & \textcolor{blue}{0.85189\,$\pm$\,0.00023} & \textcolor{blue}{0.52394\,$\pm$\,0.00038} & \textcolor{blue}{0.41524\,$\pm$\,0.00061} & \textcolor{blue}{0.77585\,$\pm$\,0.00013} & \textcolor{blue}{\textbf{0.07975}\,$\pm$\,0.00020} & \textcolor{blue}{0.20748\,$\pm$\,0.00000} & \textcolor{blue}{5.000\,$\pm$\,0.000} \\
+\textcolor{blue}{Joint-ISTA-GN} & \textcolor{blue}{0.85727\,$\pm$\,0.00002} & \textcolor{blue}{0.51507\,$\pm$\,0.00003} & \textcolor{blue}{0.38233\,$\pm$\,0.00059} & \textcolor{blue}{0.81311\,$\pm$\,0.00002} & \textcolor{blue}{0.10117\,$\pm$\,0.00007} & \textcolor{blue}{0.06398\,$\pm$\,0.00022} & \textcolor{blue}{2.606\,$\pm$\,0.001} \\
+\textcolor{blue}{JWRNet} & \textcolor{blue}{\textbf{0.84503}\,$\pm$\,0.00002} & \textcolor{blue}{\textbf{0.53493}\,$\pm$\,0.00003} & \textcolor{blue}{0.39469\,$\pm$\,0.00038} & \textcolor{blue}{\textbf{0.82169}\,$\pm$\,0.00003} & \textcolor{blue}{0.07993\,$\pm$\,0.00008} & \textcolor{blue}{0.08159\,$\pm$\,0.00032} & \textcolor{blue}{2.800\,$\pm$\,0.006} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \begin{minipage}{0.97\textwidth}
-\normalfont\footnotesize $^{\dagger}$For both ISTA-SSD and LISTA, the fixed frequency was selected from 20--60~Hz at 5-Hz intervals using validation reflectivity NRMSE and therefore coincided with the true 35-Hz wavelet. JWRNet learned an average peak frequency of 37.94~Hz without reflectivity labels.
+\normalfont\footnotesize\textcolor{blue}{$^{\dagger}$The 35-Hz validation-selected fixed frequency coincides with the true wavelet. LISTA uses the extended validation-selected checkpoints; JWRNet uses 1500 additional epochs. The 40-Hz baselines share the initialization of the joint methods.}
 \end{minipage}
 \end{table}

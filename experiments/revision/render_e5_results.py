@@ -43,9 +43,9 @@ def variant(m,x,f,kind):
     return r.numpy(),(w@r).numpy(),w.numpy(),float(theta[0]),[]
 def avg(rows,group,keys):
     return [dict(**{k:v for k,v in zip(group,t)},**{k:np.mean([r[k] for r in rows if tuple(r[g] for g in group)==t]) for k in keys}) for t in dict.fromkeys(tuple(r[g] for g in group) for r in rows)]
-def marm():
+def marm(shared_trace_ylim=False, table_seeds=None):
     results=[];ablation=[];stress=[];pic=None
-    for seed in SEEDS:
+    for seed in SEEDS if table_seeds is None else table_seeds:
         d=make_marmousi2_windows(REPO/'data/marmousi2/marmousi2_reflectivity_subset_512traces.npz',seed=seed);idx=split_marmousi2(d)['test'];x=d['seismic'][idx].T;ref=d['reflectivity'][idx].T;clean=d['noise_free'][idx].T;sr=assemble(ref,d,idx);m=model(seed);pictures={}
         def record(label,r,y,w,fs):
             row=dict(seed=seed,method=label,reflectivity_nrmse=aligned_nrmse(r,ref),corr=correlation(r,ref),f1=support_recovery_f1(r,ref),ssim=ssim(assemble(r,d,idx),sr),clean_nrmse=relative_nrmse(y,clean),wavelet_nrmse=aligned_nrmse(w,d['operator_true']),freq_hz=np.mean(fs),freq_abs_error=abs(np.mean(fs)-35));return row
@@ -59,8 +59,9 @@ def marm():
             if label in ('Joint-ISTA-GN','JWRNet'):results.append(row)
             if label=='JWRNet':pictures['JWRNet']=(assemble(rr,d,idx),assemble(yy,d,idx))
         # Re-run the stress panel on the very same +1500 weights, no re-training.
-        for b in range(6):
-            p=np.where(d['block'][idx]==b)[0];_,_,_,f,h=variant(m,x[:,p],25,'joint');stress.append(dict(seed=seed,depth_block=b,**{f'block_{q}':v for q,v in enumerate([25.]+h)}))
+        if seed in SEEDS:
+            for b in range(6):
+                p=np.where(d['block'][idx]==b)[0];_,_,_,f,h=variant(m,x[:,p],25,'joint');stress.append(dict(seed=seed,depth_block=b,**{f'block_{q}':v for q,v in enumerate([25.]+h)}))
         if seed==SEEDS[0]:pic=(sr,assemble(clean,d,idx),pictures)
     keys=('reflectivity_nrmse','corr','f1','ssim','clean_nrmse','wavelet_nrmse','freq_hz','freq_abs_error');write_csv(AUD/'marmousi_raw.csv',results);write_csv(AUD/'marmousi_mean.csv',avg(results,['method'],keys));write_csv(AUD/'ablation_raw.csv',ablation);write_csv(AUD/'ablation_mean.csv',avg(ablation,['method'],keys));write_csv(AUD/'marmousi_stress.csv',stress)
     trajectory=np.array([[r[f'block_{q}'] for q in range(10)] for r in stress]);v=trajectory.mean(axis=0);per_seed=[trajectory[i*6:(i+1)*6,-1].mean() for i in range(3)];print('MARM STRESS',v.tolist(),np.std(per_seed,ddof=1),flush=True)
@@ -68,9 +69,18 @@ def marm():
     fig=plt.figure(figsize=(10.4,8.5),layout='constrained');gs=fig.add_gridspec(3,6,height_ratios=[1.42,.91,.92]);axs=[];traces=[]
     for j,(z,title) in enumerate(zip((sr,lr,jr),('(a) Ground truth','(b) LISTA-Tuned (35 Hz)','(c) JWRNet'))):
         ax=fig.add_subplot(gs[0,2*j:2*j+2]);ax.imshow(z[crop],cmap='gray',vmin=-clip,vmax=clip,extent=[319.5,511.5,1399.5,899.5],aspect='auto',interpolation='nearest');ax.set_title(title);ax.set_xlabel('Trace');ax.set_xticks([350,400,450,500]);ax.set_yticks([900,1000,1100,1200,1300,1400]);ax.set_ylabel('Time sample' if j==0 else '');ax.tick_params(labelleft=j==0)
-    for j,tr in enumerate((352,416,480)):
+    trace_ids=(352,416,480)
+    if shared_trace_ylim:
+        trace_columns=np.array(trace_ids)-320
+        max_amplitude=max(float(np.max(np.abs(z[crop][:,trace_columns]))) for z in (clean,ly,jy))
+        amp_limit=float(np.ceil(1.05*max_amplitude/.05)*.05)
+        print('Fig. 3 trace display limits:',-amp_limit,amp_limit,flush=True)
+    for j,tr in enumerate(trace_ids):
         ax=fig.add_subplot(gs[1,2*j:2*j+2]);axs.append(ax);k=tr-320;N=[relative_nrmse(a[crop,k],clean[crop,k]) for a in (ly,jy)];traces.append(dict(trace=tr,lista_nrmse=N[0],jwrnet_nrmse=N[1]));
         for z,c,l in zip((clean,ly,jy),('black','#2471b7','#d95f02'),('Clean target','LISTA-Tuned','JWRNet')):ax.plot(np.arange(900,1400),z[crop,k],lw=.9,color=c,label=l)
+        if shared_trace_ylim:
+            ax.set_ylim(-amp_limit,amp_limit)
+            ax.set_xticks((900,1100,1300))
         ax.set_title(f'({chr(100+j)}) Trace {tr} | NRMSE {N[0]:.3f}/{N[1]:.3f}',fontsize=10.2);ax.set_xlabel('Time sample');ax.grid(alpha=.17);ax.set_ylabel('Seismic amplitude' if j==0 else '')
     write_csv(AUD/'marmousi_trace_metrics.csv',traces);ax=fig.add_subplot(gs[2,:3]);tt=np.arange(-36,37)*2
     for f,c,l,style in [(35,'black','True (35 Hz)','-'),(25,'#777777','Initial (25 Hz)',':'),(v[-1],'#d95f02',f'Estimated ({v[-1]:.2f} Hz)','--')]:ax.plot(tt,ricker(f) if style=='-' else sampled_wavelet(m,f),color=c,label=l,ls=style,lw=1.6)
